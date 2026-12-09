@@ -3,51 +3,98 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JAYDEN'S ARCHIVE — 실전 AI·영상·자동화 큐레이션</title>
+  <title>JAYDEN.PUB — 2026 AI·영상·자동화 심층 가이드</title>
   <style>
     :root {
-      --navy: #0B132B;
-      --navy-soft: #1C2541;
-      --gold: #F4B942;
-      --gold-dark: #D99B1E;
-      --paper: #F7F5EF;
-      --white: #FFFFFF;
-      --ink: #111827;
-      --muted: #4B5563;
-      --border: #0B132B;
-      --shadow: 5px 5px 0px #0B132B;
-      --shadow-sm: 3px 3px 0px #0B132B;
+      --bg: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-hover: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent: #2563EB;
+      --accent-soft: #EFF6FF;
+      --accent-text: #1D4ED8;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FDE68A;
+      --warn-text: #92400E;
+      --code-bg: #0F172A;
+      --code-text: #F8FAFC;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #09090B;
+      --bg-subtle: #111318;
+      --surface: #13151B;
+      --surface-hover: #1B1E27;
+      --border: #232632;
+      --border-strong: #323747;
+      --text: #F4F4F5;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --accent: #60A5FA;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-text: #93C5FD;
+      --warn-bg: rgba(245, 158, 11, 0.1);
+      --warn-border: rgba(245, 158, 11, 0.28);
+      --warn-text: #FCD34D;
+      --code-bg: #050608;
+      --code-text: #E2E8F0;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      background: var(--paper);
-      color: var(--ink);
-      line-height: 1.65;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background-color 0.2s ease, color 0.2s ease;
       -webkit-font-smoothing: antialiased;
     }
 
     a { color: inherit; text-decoration: none; }
 
-    /* Header */
-    .topbar {
-      background: var(--navy);
-      color: var(--white);
-      border-bottom: 3px solid var(--gold);
+    /* Reading Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    /* Sticky Header */
+    .header {
       position: sticky;
       top: 0;
       z-index: 50;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-    .topbar-inner {
+    .header-inner {
       max-width: 1120px;
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
     }
     .brand {
       display: flex;
@@ -55,109 +102,128 @@
       gap: 10px;
       cursor: pointer;
     }
-    .brand-badge {
-      background: var(--gold);
-      color: var(--navy);
-      font-weight: 900;
-      font-size: 12px;
-      padding: 4px 8px;
-      letter-spacing: 0.08em;
-      border: 2px solid var(--white);
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
     }
-    .brand-title {
-      font-weight: 900;
-      font-size: 18px;
-      letter-spacing: 0.04em;
+    .brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
-    .top-links {
+    .brand-edition {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .header-actions {
       display: flex;
-      gap: 14px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #CBD5E1;
+      align-items: center;
+      gap: 12px;
     }
-    .top-links a:hover { color: var(--gold); }
+
+    /* Theme Toggle Switch */
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px 4px 6px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .theme-switch:hover { border-color: var(--border-strong); }
+    .switch-track {
+      width: 34px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      position: relative;
+      transition: background 0.2s ease;
+    }
+    [data-theme="dark"] .switch-track { background: var(--accent); }
+    .switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    [data-theme="dark"] .switch-thumb { transform: translateX(14px); }
 
     /* Container */
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 36px 20px 80px;
+      padding: 40px 20px 96px;
     }
 
     /* Hero */
     .hero {
-      background: var(--navy);
-      color: var(--white);
-      border: 3px solid var(--border);
-      box-shadow: var(--shadow);
-      padding: 36px 32px;
-      margin-bottom: 28px;
+      padding: 16px 0 36px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
     }
-    .hero-tag {
-      display: inline-block;
-      background: var(--gold);
-      color: var(--navy);
-      font-weight: 800;
-      font-size: 12px;
-      padding: 4px 10px;
-      margin-bottom: 14px;
-      letter-spacing: 0.06em;
+    .hero-eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-text);
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .hero h1 {
-      font-size: clamp(26px, 4vw, 40px);
-      font-weight: 900;
-      line-height: 1.2;
-      margin-bottom: 12px;
-      letter-spacing: -0.02em;
+      font-size: clamp(28px, 4.4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.22;
+      margin-bottom: 14px;
+      max-width: 780px;
     }
     .hero p {
-      color: #D1D5DB;
-      font-size: 15px;
+      font-size: 16px;
+      color: var(--text-secondary);
       max-width: 680px;
+      margin-bottom: 24px;
     }
-
-    /* KPI Bar */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 28px;
-    }
-    .kpi-card {
-      background: var(--white);
-      border: 2.5px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      padding: 18px 16px;
-    }
-    .kpi-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 6px;
-    }
-    .kpi-value {
-      font-size: 26px;
-      font-weight: 900;
-      color: var(--navy);
-      line-height: 1.1;
-    }
-    .kpi-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    /* Controls */
-    .controls {
+    .hero-stats {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 24px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .hero-stats strong {
+      color: var(--text);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    /* Filter & Search Bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 24px;
+      gap: 14px;
+      margin-bottom: 28px;
     }
     .tabs {
       display: flex;
@@ -165,344 +231,427 @@
       gap: 8px;
     }
     .tab-btn {
-      background: var(--white);
-      color: var(--navy);
-      border: 2px solid var(--border);
-      padding: 8px 14px;
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 16px;
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.12s ease;
+      transition: all 0.15s ease;
     }
     .tab-btn:hover {
-      background: var(--gold);
+      background: var(--surface-hover);
+      color: var(--text);
     }
     .tab-btn.active {
-      background: var(--navy);
-      color: var(--gold);
-      box-shadow: 2px 2px 0px var(--gold);
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
     }
-    .search-box {
-      flex: 1;
-      min-width: 240px;
-      max-width: 360px;
-    }
-    .search-box input {
+    .search-input {
       width: 100%;
-      padding: 10px 14px;
-      border: 2.5px solid var(--border);
-      background: var(--white);
+      max-width: 300px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
       font-size: 14px;
-      font-weight: 600;
       outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .search-box input:focus {
-      box-shadow: var(--shadow-sm);
-      border-color: var(--navy);
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
-    /* Card Grid */
-    .card-grid {
+    /* Article Cards Grid */
+    .article-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 20px;
     }
-    .archive-card {
-      background: var(--white);
-      border: 2.5px solid var(--border);
-      box-shadow: var(--shadow);
-      padding: 24px;
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
-      transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease;
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
-    .archive-card:hover {
-      background: var(--navy);
-      color: var(--white);
-      transform: translate(-2px, -2px);
+    .article-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
     }
-    .card-top {
+    .card-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-    }
-    .card-num {
-      font-size: 13px;
-      font-weight: 900;
-      color: var(--gold-dark);
-      letter-spacing: 0.08em;
-    }
-    .archive-card:hover .card-num { color: var(--gold); }
-    .card-badge {
       font-size: 12px;
-      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
       padding: 3px 10px;
-      background: var(--gold);
-      color: var(--navy);
-      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent-text);
     }
     .card-title {
       font-size: 20px;
-      font-weight: 900;
-      line-height: 1.3;
-      margin-top: 8px;
-      margin-bottom: 8px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      margin: 12px 0 8px;
     }
-    .card-desc {
-      font-size: 14px;
-      color: var(--muted);
+    .card-deck {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
     }
-    .archive-card:hover .card-desc { color: #CBD5E1; }
-    .card-footer {
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .mini-tag {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .card-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding-top: 14px;
-      border-top: 1.5px dashed #CBD5E1;
+      border-top: 1px solid var(--border);
       font-size: 13px;
-      font-weight: 800;
-    }
-    .archive-card:hover .card-footer {
-      border-top-color: #334155;
-      color: var(--gold);
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 48px 20px;
-      background: var(--white);
-      border: 2.5px solid var(--border);
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    /* Detail View */
-    .detail-wrap {
-      max-width: 780px;
-      margin: 0 auto;
-    }
-    .back-bar {
-      position: sticky;
-      top: 59px;
-      z-index: 40;
-      background: var(--gold);
-      border: 2.5px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      padding: 10px 16px;
-      margin-bottom: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .back-btn {
-      background: var(--navy);
-      color: var(--white);
-      border: none;
-      padding: 7px 14px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .back-btn:hover { background: var(--navy-soft); }
-    .back-meta {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--navy);
-    }
-
-    .detail-header {
-      background: var(--white);
-      border: 2.5px solid var(--border);
-      box-shadow: var(--shadow);
-      padding: 28px 26px;
-      margin-bottom: 24px;
-    }
-    .detail-header h1 {
-      font-size: clamp(22px, 3.5vw, 32px);
-      font-weight: 900;
-      line-height: 1.25;
-      margin: 12px 0 10px;
-    }
-    .detail-header p {
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .section-block {
-      background: var(--white);
-      border: 2.5px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      padding: 24px;
-      margin-bottom: 20px;
-    }
-    .section-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid var(--paper);
-    }
-    .section-num {
-      background: var(--gold);
-      color: var(--navy);
-      font-weight: 900;
-      font-size: 14px;
-      padding: 3px 9px;
-      border: 2px solid var(--border);
-    }
-    .section-head h2 {
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--navy);
-    }
-
-    .step-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .step-item {
-      background: var(--paper);
-      border-left: 4px solid var(--gold-dark);
-      padding: 12px 14px;
-      font-size: 14px;
+      color: var(--text-muted);
       font-weight: 600;
     }
+    .read-more { color: var(--accent-text); }
 
-    .link-list {
+    /* Article Reader View */
+    .reader-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 240px;
+      gap: 48px;
+      align-items: start;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      margin-bottom: 24px;
+    }
+    .back-link:hover { color: var(--text); border-color: var(--border-strong); }
+
+    .article-header {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .article-header h1 {
+      font-size: clamp(24px, 3.6vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.28;
+      margin: 14px 0 12px;
+    }
+    .article-subtitle {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Executive Summary Box */
+    .summary-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 32px;
+    }
+    .summary-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-text);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .summary-box ul {
+      padding-left: 18px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 6px;
+      font-size: 14.5px;
+      color: var(--text);
     }
-    .link-card {
+
+    /* Article Typography */
+    .prose h2 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 36px 0 14px;
+      scroll-margin-top: 84px;
+    }
+    .prose p {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+    .prose p strong { color: var(--text); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0 24px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    th {
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-weight: 700;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    td strong { color: var(--text); }
+
+    /* Steps */
+    .step-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 16px 0 24px;
+    }
+    .step-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .step-badge {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 12px;
+      font-weight: 800;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 16px;
-      background: var(--paper);
-      border: 2px solid var(--border);
-      transition: all 0.12s ease;
-    }
-    .link-card:hover {
-      background: var(--navy);
-      color: var(--white);
-      transform: translateX(3px);
-    }
-    .link-name {
-      font-size: 15px;
-      font-weight: 800;
-    }
-    .link-note {
-      font-size: 13px;
-      color: var(--muted);
+      justify-content: center;
       margin-top: 2px;
     }
-    .link-card:hover .link-note { color: #CBD5E1; }
-    .link-arrow {
-      font-size: 13px;
-      font-weight: 900;
-      white-space: nowrap;
-      color: var(--navy);
-      background: var(--gold);
-      padding: 4px 9px;
-      border: 1.5px solid var(--border);
+    .step-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .step-card p {
+      font-size: 14px;
+      margin: 0;
+      color: var(--text-secondary);
     }
 
-    details.tip-box {
-      margin-top: 16px;
-      background: #FFFBEB;
-      border: 2px solid var(--border);
-      padding: 12px 16px;
-    }
-    details.tip-box summary {
-      font-weight: 800;
+    /* Caveat Box */
+    .caveat-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 24px 0;
       font-size: 14px;
-      cursor: pointer;
-      color: var(--navy);
+      color: var(--warn-text);
     }
-    details.tip-box p {
-      margin-top: 10px;
-      font-size: 14px;
-      color: var(--ink);
-    }
+    .caveat-box strong { display: block; margin-bottom: 4px; }
 
-    .prompt-box {
+    /* Prompt Box */
+    .prompt-wrap {
       position: relative;
-      background: var(--navy);
-      color: #F8FAFC;
-      border: 2px solid var(--border);
-      padding: 18px 16px 16px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 12px;
+      padding: 20px 18px 18px;
+      margin: 18px 0 28px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 13px;
-      line-height: 1.6;
+      line-height: 1.65;
       white-space: pre-wrap;
-      word-break: break-word;
     }
     .copy-btn {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      background: var(--gold);
-      color: var(--navy);
-      border: 1.5px solid var(--white);
-      padding: 5px 11px;
+      top: 12px;
+      right: 12px;
+      background: rgba(255,255,255,0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      padding: 4px 10px;
       font-size: 12px;
-      font-weight: 900;
+      font-weight: 600;
       cursor: pointer;
     }
-    .copy-btn:hover { background: #FDE047; }
+    .copy-btn:hover { background: rgba(255,255,255,0.22); }
+
+    /* References */
+    .ref-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .ref-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .ref-item:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .ref-item span:last-child { color: var(--accent-text); font-weight: 600; white-space: nowrap; }
+
+    /* TOC Sidebar */
+    .toc {
+      position: sticky;
+      top: 84px;
+      border-left: 1px solid var(--border);
+      padding-left: 16px;
+    }
+    .toc-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    .toc a {
+      display: block;
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding: 5px 0;
+      transition: color 0.15s ease;
+    }
+    .toc a:hover { color: var(--accent-text); }
 
     /* Footer */
-    footer {
-      margin-top: 56px;
+    .footer {
+      margin-top: 72px;
       padding-top: 24px;
-      border-top: 2.5px solid var(--border);
+      border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
       font-size: 13px;
-      color: var(--muted);
+      color: var(--text-muted);
     }
     .footer-links {
       display: flex;
-      gap: 16px;
-      font-weight: 700;
-      color: var(--navy);
+      gap: 18px;
+      font-weight: 600;
     }
-    .footer-links a:hover { text-decoration: underline; }
+    .footer-links a:hover { color: var(--text); }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
 
     .hidden { display: none !important; }
 
-    @media (max-width: 800px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .card-grid { grid-template-columns: 1fr; }
-      .hero { padding: 24px 20px; }
-      .top-links { display: none; }
+    @media (max-width: 900px) {
+      .article-grid { grid-template-columns: 1fr; }
+      .reader-layout { grid-template-columns: 1fr; }
+      .toc { display: none; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="header">
+    <div class="header-inner">
       <div class="brand" id="brandHome" role="button" tabindex="0">
-        <span class="brand-badge">ARCHIVE</span>
-        <span class="brand-title">JAYDEN'S ARCHIVE</span>
+        <span class="brand-dot"></span>
+        <span class="brand-name">JAYDEN.PUB</span>
+        <span class="brand-edition">2026 EDITION</span>
       </div>
-      <nav class="top-links">
-        <a href="https://blog.naver.com/creator_jayden" target="_blank" rel="noopener noreferrer">제이든의 상상공작소</a>
-        <a href="https://autumnjayden.tistory.com" target="_blank" rel="noopener noreferrer">제이든의 메모장</a>
-        <a href="https://commandm.kr" target="_blank" rel="noopener noreferrer">커맨드엠</a>
-      </nav>
+      <div class="header-actions">
+        <button class="theme-switch" id="themeToggle" type="button" aria-label="테마 전환">
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+          <span id="themeLabel">라이트</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -510,352 +659,570 @@
     <!-- HUB VIEW -->
     <section id="hubView">
       <div class="hero">
-        <span class="hero-tag">2017–2026 KAKAO CURATION</span>
-        <h1>실전 AI·영상·자동화 아카이브</h1>
-        <p>카톡 나와의 채팅에 9년간 쌓아둔 3,177개 링크 중 현업 제작·자동화·SEO에 바로 써먹는 핵심 38개 도구와 가이드를 6개 플레이북으로 정리했습니다.</p>
-      </div>
-
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">누적 수집 링크</div>
-          <div class="kpi-value">3,177</div>
-          <div class="kpi-sub">2017.08 ~ 2026.12</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">고유 URL</div>
-          <div class="kpi-value">2,952</div>
-          <div class="kpi-sub">도메인 1,381개</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">엄선 플레이북</div>
-          <div class="kpi-value">6종</div>
-          <div class="kpi-sub">핵심 링크 38개 검증</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">최근 업데이트</div>
-          <div class="kpi-value">2026.12</div>
-          <div class="kpi-sub">지속 개정·추가</div>
+        <div class="hero-eyebrow">2026 KNOWLEDGE PUBLICATION</div>
+        <h1>링크를 쌓아두지 않고,<br/>실전 가이드로 출판합니다.</h1>
+        <p>2026년 한 해 동안 수집한 AI·영상·자동화·마케팅 자료의 실제 본문과 영상을 심층 분석해, 바로 읽고 적용할 수 있는 정보 페이지·학습 가이드·실전 매뉴얼로 발행합니다.</p>
+        <div class="hero-stats">
+          <span><strong>분석 기준</strong> 2026년 수집 자료 (874건+)</span>
+          <span><strong>발행 아티클</strong> 6편 (v1.0)</span>
+          <span><strong>최근 발행</strong> 2026.12.09</span>
         </div>
       </div>
 
-      <div class="controls">
+      <div class="toolbar">
         <div class="tabs" id="categoryTabs"></div>
-        <div class="search-box">
-          <input type="search" id="searchInput" placeholder="도구, 키워드, 카테고리 검색..." />
-        </div>
+        <input class="search-input" type="search" id="searchInput" placeholder="주제, 도구, 키워드 검색..." />
       </div>
 
-      <div class="card-grid" id="cardGrid"></div>
+      <div class="article-grid" id="articleGrid"></div>
     </section>
 
-    <!-- DETAIL VIEW -->
-    <section id="detailView" class="detail-wrap hidden"></section>
+    <!-- READER VIEW -->
+    <section id="readerView" class="hidden"></section>
 
-    <footer>
-      <div>© 2026 JAYDEN'S ARCHIVE · Built on Cloudflare Pages</div>
+    <footer class="footer">
+      <div>© 2026 JAYDEN.PUB · Powered by Cloudflare</div>
       <div class="footer-links">
-        <a href="https://blog.naver.com/creator_jayden" target="_blank" rel="noopener noreferrer">네이버 블로그</a>
-        <a href="https://autumnjayden.tistory.com" target="_blank" rel="noopener noreferrer">티스토리</a>
-        <a href="https://commandm.kr" target="_blank" rel="noopener noreferrer">commandm.kr</a>
+        <a href="https://blog.naver.com/creator_jayden" target="_blank" rel="noopener noreferrer">제이든의 상상공작소</a>
+        <a href="https://autumnjayden.tistory.com" target="_blank" rel="noopener noreferrer">제이든의 메모장</a>
+        <a href="https://commandm.kr" target="_blank" rel="noopener noreferrer">커맨드엠</a>
       </div>
     </footer>
   </main>
 
   <script>
-    const GUIDES = [
+    const ARTICLES = [
       {
-        id: "ai-video-tools",
-        num: "01",
-        category: "가이드",
-        title: "AI 영상 편집·숏폼 자동화 툴킷 8선",
-        summary: "컷편집, 자막 번역, 오픈소스 편집기부터 로컬 AI 숏폼 공장까지 영상 제작 시간을 줄여주는 실전 도구 모음.",
-        steps: [
-          "1️⃣ 컷편집·자막이 급할 땐 셀렉츠(Selects)나 CutPilot으로 1차 무음 구간과 자막을 자동 정리합니다.",
-          "2️⃣ 다국어 자막·더빙이나 생성형 영상 소스가 필요하면 TRANSORA, Dream Render, VidoGrid를 조합합니다.",
-          "3️⃣ 대량 숏폼 생산이나 무료 로컬 환경이 필요하면 MoneyPrinterTurbo 또는 OpenCut으로 전환합니다."
+        id: "agent-managers-2026",
+        section: "정보 페이지",
+        readTime: "읽기 6분",
+        date: "2026.12.09",
+        version: "v1.0",
+        title: "멀티 AI 에이전트 매니저 3대장 완전 비교: Herdr vs Orca vs T3 Code",
+        deck: "Claude Code·Codex·Cursor를 동시에 4개 이상 돌릴 때 무엇이 가장 안정적일까? 런타임·워크스페이스·클라이언트 계층별로 3개 오픈소스 도구를 해부합니다.",
+        tags: ["Herdr", "Orca", "T3 Code", "멀티 에이전트"],
+        summary: [
+          "세 도구는 겉보기엔 비슷하지만 다루는 계층이 다릅니다. Herdr는 터미널 런타임, Orca는 Git Worktree 워크스페이스, T3 Code는 멀티 디바이스 채팅 클라이언트입니다.",
+          "터미널 중심 서버 작업에는 Herdr, 한 화면에서 코드 격리·리뷰·PR까지 끝내려면 Orca, 모바일/웹에서 스레드 단위로 빠르게 PR을 띄우려면 T3 Code가 유리합니다.",
+          "세 도구 모두 v1.0 미만으로 변화 속도가 빠르므로, 중요 저장소에 붙이기 전 권한 기본값(Full Access 여부)과 텔레메트리 설정을 반드시 확인해야 합니다."
         ],
-        tip: "유료 구독을 한 번에 늘리기보다, 현재 병목이 '컷편집'인지 '자막/번역'인지 먼저 정하고 1~2개 도구만 일주일 테스트해 보세요.",
-        prompt: "내 영상 제작 흐름은 [촬영 소스 정리 → 컷편집 → 자막 → 숏폼 3종 재가공]이야.\n아래 8개 도구 중 내 작업 시간을 가장 많이 줄여줄 2개 조합과 적용 순서를 5줄로 짜줘.\n(셀렉츠, TRANSORA, Dream Render, VidoGrid, Gearwa, MoneyPrinterTurbo, OpenCut, CutPilot)",
-        links: [
-          { name: "셀렉츠 AI 영상 편집기", note: "AI 기반 빠른 컷편집·영상 워크플로우", url: "https://tryselects.com/ko/" },
-          { name: "TRANSORA AI 자막&번역", note: "영상 자막 생성 및 다국어 번역 자동화", url: "http://www.transora.ai/" },
-          { name: "Dream Render AI Video Maker", note: "AI 영상 생성·렌더링 스튜디오", url: "https://dreamrender.com/" },
-          { name: "VidoGrid AI Studio", note: "영상·이미지·음성을 한 번에 다루는 올인원 스튜디오", url: "https://vidogrid.ai/" },
-          { name: "Gearwa Local AI", note: "로컬 환경에서 돌리는 AI 크리에이티브 툴", url: "https://ai.gearwa.com/" },
-          { name: "MoneyPrinterTurbo 숏폼 공장", note: "주제 입력만으로 숏폼 영상을 자동 생성하는 오픈소스", url: "https://app.notion.com/p/MoneyPrinterTurbo-100-41c7d0f198f68152ab34e1d7e22ac073" },
-          { name: "OpenCut 오픈소스 캡컷", note: "무료 오픈소스 기반 영상 편집기 가이드", url: "https://wandering-mile-86e.notion.site/OpenCut-3e298dec8eed81948c8dccd635a80ac7" },
-          { name: "CutPilot 프리미어 자동 컷·자막", note: "프리미어 프로 자동 컷편집·자막 보조 도구", url: "https://seungwoo-irl.vercel.app/cutpilot.html" }
+        sections: [
+          {
+            id: "why-layer",
+            heading: "왜 '계층(Layer)'부터 구분해야 하는가",
+            paragraphs: [
+              "코딩 에이전트를 여러 개 동시에 실행하다 보면, 하나는 기능을 구현하고 다른 하나는 20분째 승인 대기 상태로 멈춰 있는 일이 흔합니다. Herdr, Orca, T3 Code는 모두 무료 오픈소스이며 자체 모델을 팔지 않고 기존 구독(Claude Code, Codex, Cursor 등)을 위에 얹어 관리합니다.",
+              "<strong>핵심 차이는 해결하려는 병목입니다.</strong> Herdr는 창을 닫거나 SSH가 끊겨도 터미널을 살려두는 런타임 계층, Orca는 작업마다 독립된 Git Worktree와 브랜치를 떼어주는 워크스페이스 계층, T3 Code는 백그라운드 CLI를 데스크톱·브라우저·모바일 채팅 스레드로 감싸는 클라이언트 계층입니다."
+            ]
+          },
+          {
+            id: "compare-table",
+            heading: "3대장 핵심 스펙 및 트레이드오프 비교",
+            table: {
+              headers: ["구분", "Herdr", "Orca (Stably AI)", "T3 Code"],
+              rows: [
+                ["핵심 계층", "터미널 런타임 (tmux 유사)", "작업 격리 워크스페이스", "채팅 스레드 클라이언트"],
+                ["라이선스", "Apache 2.0 (2026.07 전환)", "MIT (155k+ Stars)", "MIT (80k+ Stars)"],
+                ["작업 격리", "미제공 (직접 관리 필요)", "기본 Git Worktree 자동 격리", "스레드별 선택 가능"],
+                ["리뷰 & PR", "없음 (외부 도구 사용)", "내장 Diff 라인 댓글·PR·브라우저", "인라인 Diff + 원클릭 PR·체크포인트"],
+                ["원격/모바일", "SSH + Tailscale (계정 불필요)", "SSH·클라우드 + 모바일 베타", "T3 Connect (Cloudflare 터널 3대 무료)"],
+                ["대표 단점", "v1.0 미만, TUI/앱 이원화 혼란", "무거운 Electron 앱, 잦은 업데이트", "창 닫으면 서버 중단, 초기 Full Access 기본"]
+              ]
+            }
+          },
+          {
+            id: "security",
+            heading: "도입 전 반드시 확인할 보안·권한 체크포인트",
+            paragraphs: [
+              "T3 Code는 2026년 3월 익명 사용량 수집이 기본 켜짐 상태로 병합되면서 개발자 커뮤니티에서 텔레메트리 논란을 겪었고, 11월 v0.1.12에서 로컬 랜덤 ID와 Do Not Track 존중으로 수정했습니다.",
+              "또한 T3 Code 새 스레드와 Orca 봇 채팅은 별도 승인 없이 명령을 실행하는 <strong>Full Access</strong>가 기본값인 경우가 있으므로, 실무 저장소 연결 전 테스트용 프로젝트에서 권한 모드를 수동으로 점검하는 것이 안전합니다."
+            ]
+          }
+        ],
+        steps: [
+          { title: "터미널·VPS 상주형이라면 → Herdr", desc: "맥미니나 저가 VPS에 띄워두고 SSH가 끊겨도 에이전트 세션을 유지해야 할 때 가장 가볍습니다." },
+          { title: "데스크톱 올인원 격리형이라면 → Orca", desc: "터미널에 익숙하지 않거나 작업별 브랜치 충돌 없이 Diff 리뷰와 PR을 한 창에서 끝내고 싶을 때 최적입니다." },
+          { title: "외출 중 모바일·웹 제어형이라면 → T3 Code", desc: "포트 포워딩 없이 Cloudflare 터널로 3대까지 무료 연결해 폰에서 스레드를 체크하고 PR을 올릴 때 강력합니다." }
+        ],
+        caveat: "세 도구 모두 매주 기능이 바뀔 만큼 초기 단계입니다. 팀 단위 표준 도구로 고정하기보다는 개인 생산성 환경에서 가벼운 프로젝트부터 적용해 보세요.",
+        prompt: "내 개발 환경은 [OS / 사용 중인 AI 구독 / 원격 작업 빈도]야.\nHerdr, Orca, T3 Code 중 내 패턴에 가장 맞는 1개를 고르고, 첫날 안전하게 테스트할 체크리스트 5가지를 만들어 줘.",
+        refs: [
+          { label: "Orca vs Herdr vs T3 Code 심층 비교 영상 (Panda Making Money)", url: "https://www.youtube.com/watch?v=slczIs0DUt8" }
         ]
       },
       {
-        id: "claude-video-stack",
-        num: "02",
-        category: "스킬",
-        title: "클로드 코드·현업 PD 영상 편집 자동화 스택",
-        summary: "클로드 프롬프트 703개부터 프리미어·캡컷·릴스 자동화 세팅까지 현업 편집자가 바로 적용하는 AI 스킬 모음.",
-        steps: [
-          "1️⃣ 클로드 코드 편집 세팅 5종과 스킬 리애니메이트 가이드로 기본 자동화 환경을 먼저 잡습니다.",
-          "2️⃣ 유튜브 PD 자동화 가이드와 프리미어 자동편집 프롬프트로 내 편집 스타일에 맞는 지침서를 만듭니다.",
-          "3️⃣ 숏츠·릴스 반복 작업은 클로드코드 캡컷 자동화 파이프라인으로 넘겨 템플릿화합니다."
+        id: "naver-ai-search-2027",
+        section: "정보 페이지",
+        readTime: "읽기 5분",
+        date: "2026.12.09",
+        version: "v1.0",
+        title: "2027 네이버 검색 대전환: 상위노출(SEO)에서 AI 선택지(GEO) 경쟁으로",
+        deck: "네이버·연세대 AI탭 보고서 수치로 본 검색 습관의 변화. 블로그가 끝난 게 아니라 'AI와 고객이 신뢰하는 원문 출처'로 역할이 재편되고 있습니다.",
+        tags: ["네이버 AI탭", "SEO vs GEO", "검색 의도", "블로그 전략"],
+        summary: [
+          "네이버·연세대 보고서에 따르면 AI탭 질문의 약 24%가 상품·장소 탐색이며, 이용자 설문(415명) 중 53.5%가 AI 답변을 통해 실제 구매·예약·방문을 경험했습니다.",
+          "검색어가 '안양 맛집' 같은 짧은 키워드에서 '성인 4명·주차 가능·10만 원 이하·예약 가능'처럼 구체적 상황과 조건(Search Intent) 중심으로 이동하고 있습니다.",
+          "키워드만 반복하고 알맹이가 없는 2,000자 홍보글은 경쟁력을 잃으며, 가격·조건·비교 근거를 명확히 담은 원문 콘텐츠와 채널 다변화가 핵심입니다."
         ],
-        tip: "클로드에게 편집 지시를 내릴 때는 '템포(초 단위 컷 전환)', '자막 강조 규칙', '제외할 말버릇' 3가지를 미리 고정해 두면 결과물 편차가 크게 줄어듭니다.",
-        prompt: "너는 현업 유튜브·릴스 PD야. 내가 주는 대본/타임코드를 보고\n1) 훅(첫 3초) 수정안 2개\n2) 지루한 구간 컷 기준\n3) 자막 강조 포인트와 효과음 타이밍\n을 표로 정리해 줘.",
-        links: [
-          { name: "클로드 영상 프롬프트 703개", note: "Claude Opus 기반 영상 기획·편집 프롬프트 라이브러리", url: "https://sdk-kim-builds.com/guides/claude-opus-video-prompts-703/" },
-          { name: "클로드 코드 편집 세팅 5종", note: "영상 편집 워크플로우용 Claude Code 필수 세팅", url: "https://artgourmet.cloud/guides/edit-stack" },
-          { name: "클로드 코드 스킬 리애니메이트", note: "모션·영상용 Claude Code 스킬 활용 가이드", url: "https://app.notion.com/p/34-4291491be87981faa8a2e2dce01e671f" },
-          { name: "유튜브 PD 편집 AI 자동화 가이드", note: "현업 PD 기준 유튜브 편집 자동화 실전 문서", url: "https://stealth-objective-edd.notion.site/PD-AI-429f1129a85581febab7ff558ac876a5" },
-          { name: "클로드로 릴스 편집 초보 가이드", note: "입문자도 따라 하는 클로드 기반 릴스 제작 흐름", url: "https://surf-push-7ae.notion.site/3fc55393f0f3811c86f9f315a7c078be" },
-          { name: "현업 PD 프리미어 자동편집 프롬프트", note: "프리미어 프로 편집 자동화 프롬프트 실전 사례", url: "https://m.blog.naver.com/PostView.naver?blogId=bokjjeong&logNo=224477960368" },
-          { name: "클로드코드 캡컷 숏츠·릴스 자동화", note: "캡컷 프로젝트와 클로드코드를 연결한 숏폼 자동화", url: "https://m.blog.naver.com/eezylemon/224487006050" }
+        sections: [
+          {
+            id: "report-numbers",
+            heading: "네이버 AI탭 보고서가 보여준 핵심 숫자",
+            table: {
+              headers: ["지표", "수치", "마케팅·콘텐츠 해석"],
+              rows: [
+                ["상품·장소 탐색 질문 비중", "약 24%", "단순 지식 검색을 넘어 돈 쓰는 의사결정에 AI를 적극 활용"],
+                ["AI 답변 기반 구매·예약 경험", "53.5% (설문 415명)", "구매 전환율이 아닌 '경험 비율'이지만, 탐색→행동 연결이 이미 일상화"],
+                ["쇼핑·플레이스 이동 클릭률", "각각 40% 이상", "검색→비교→예약·결제가 네이버 생태계 안에서 하나로 묶이는 흐름"]
+              ]
+            }
+          },
+          {
+            id: "blog-role",
+            heading: "블로그의 새로운 역할: 유입 통로에서 '신뢰 출처'로",
+            paragraphs: [
+              "AI가 답변을 요약해 준다고 해서 사람들이 원문을 안 읽는 것은 아닙니다. 실제로 중요한 구매나 자기 상황과 직결된 문제를 확인할 때는 AI 답변 아래 붙은 블로그·카페·공식 페이지 원문으로 이동해 근거를 검증합니다.",
+              "따라서 <strong>SEO(검색 결과 노출)</strong>와 <strong>GEO(생성형 AI 답변 내 인용·추천)</strong>는 대립하는 개념이 아닙니다. 결국 고객이 구매를 망설이며 묻는 구체적 질문에 가장 정확하고 일관된 답을 제공하는 문서가 검색엔진과 AI 양쪽에서 모두 선택받습니다."
+            ]
+          }
+        ],
+        steps: [
+          { title: "1. 고객이 실제로 반복해서 묻는 질문 수집", desc: "상담·댓글에서 나오는 가격, 주차, 소요 시간, 타사 대비 차이, 환불 조건을 그대로 콘텐츠 목차로 옮깁니다." },
+          { title: "2. 채널 간 사업·서비스 정보 일관성 유지", desc: "플레이스·블로그·홈페이지의 영업시간·가격·서비스 범위가 서로 다르면 AI가 신뢰도를 낮게 판단합니다." },
+          { title: "3. '키워드 채우기' 대신 '결정 돕는 정보' 작성", desc: "제목에만 키워드를 넣고 본문에 가격·조건이 빠진 글 대신, 표·체크리스트로 비교 기준을 명확히 제시합니다." },
+          { title: "4. 단일 플랫폼 의존도 점검 및 성과 측정", desc: "네이버 통검 알고리즘 하나에 매출을 맡기지 말고, 구글 SEO·자체 웹페이지·광고 전환 데이터를 함께 추적합니다." }
+        ],
+        caveat: "특정 키워드를 몇 번 넣으면 AI 추천에 무조건 뜬다는 'AI 상위노출 공식'은 검증된 바 없습니다. 과장된 대행 상품보다 정확한 원문 정보 구조화에 집중하세요.",
+        prompt: "내 브랜드/주제는 [업종·주제 입력]이야.\n고객이 구매·문의 직전에 AI에게 물어볼 법한 구체적 상황 질문 10개를 뽑고, 각 질문에 답하는 블로그·웹페이지 콘텐츠 구조(제목 + 필수 포함 정보)를 표로 만들어 줘.",
+        refs: [
+          { label: "네이버 AI탭 보고서 및 SEO→GEO 전략 분석 (마케팅대장 찐대표)", url: "https://www.youtube.com/watch?v=8iu6ctlImPM" },
+          { label: "OpenSEO 구글 검색 유입 전략 가이드", url: "https://engmax.dev/g/openseo-google-traffic" },
+          { label: "챗GPT·Claude 네이버 검색 연동 설정법", url: "https://oaiwan.kr/g/naver-search" }
         ]
       },
       {
-        id: "ai-agent-mcp-setup",
-        num: "03",
-        category: "가이드",
-        title: "AI 에이전트·MCP·원격 환경 세팅 가이드",
-        summary: "제미나이 에이전트 활용 사례, Cloudflare Code Mode MCP, 네이버 검색 연동, 맥미니-윈도우 GPU 연결까지.",
-        steps: [
-          "1️⃣ 제미나이 에이전트 가이드와 활용 사례 30가지에서 내 업무에 맞는 자동화 시나리오를 고릅니다.",
-          "2️⃣ Cloudflare Code Mode MCP와 네이버 검색 연동으로 AI가 외부 데이터·코드를 직접 다루게 연결합니다.",
-          "3️⃣ 로컬 GPU나 모바일 원격 제어가 필요하면 Tailscale과 PhoneBox 세팅으로 장비를 하나로 묶습니다."
+        id: "local-4k-video-comfyui",
+        section: "실전 가이드",
+        readTime: "읽기 6분",
+        date: "2026.12.09",
+        version: "v1.0",
+        title: "월 0원 로컬 4K AI 영상 제작: LTX-2.5 × Wan 2.2 ComfyUI 완벽 세팅",
+        deck: "구독료 없이 내 PC에서 4K 50fps 동시 음향 영상과 오디오 립싱크까지 뽑는 법. ComfyUI 공식 템플릿 배치부터 8GB~32GB VRAM별 최적 세팅을 정리했습니다.",
+        tags: ["LTX-2.5", "Wan 2.2", "ComfyUI", "로컬 0원"],
+        summary: [
+          "LTX-2.5(Lightricks, 22B)는 네이티브 4K HDR·최대 50fps·대사/효과음 동시 생성·멀티샷 일관성에 특화되어 있습니다.",
+          "Wan 2.2(Alibaba, Apache 2.0)는 8GB VRAM 경량 구동과 녹음된 음성에 맞춰 인물 표정·입모양을 생성하는 S2V 립싱크에 강합니다.",
+          "초보자 최다 에러인 VRAM 부족은 기본 Video VAE를 Comfy VAE 로더로 교체하면 해결되며, 4스텝 Lightning LoRA를 쓰면 초안 렌더링 속도가 5배 빨라집니다."
         ],
-        tip: "MCP 서버는 한 번에 여러 개를 붙이면 컨텍스트가 무거워집니다. 매일 쓰는 검색·배포용 2~3개만 먼저 활성화하세요.",
-        prompt: "내 작업 환경은 [맥 + 윈도우 GPU + Cloudflare Pages]야.\nMCP와 원격 연결을 활용해 '아이디어 메모 → 문서 정리 → 웹 자동 배포'까지 이어지는 최소 구성안을 단계별로 알려줘.",
-        links: [
-          { name: "제미나이 4 네온 에이전트 가이드", note: "에이전트 설계 및 실전 활용 핵심 정리", url: "https://app.notion.com/p/4-42ac601852d180b28fa3ca95cb3cd080" },
-          { name: "제미나이 아르곤 활용 사례 30가지", note: "업무·콘텐츠·자동화 실전 케이스 모음", url: "https://app.notion.com/p/30-3f9eab76496380adbc78d2a1995a93c0" },
-          { name: "클라우드플레어 코드 모드 MCP", note: "Cloudflare 기반 MCP 연동 및 코드 실행 가이드", url: "https://sdk-kim-builds.com/guides/cloudflare-code-mode-mcp/" },
-          { name: "챗GPT·Claude 네이버 검색 연동", note: "국내 최신 정보 검색을 AI에 붙이는 설정법", url: "https://oaiwan.kr/g/naver-search" },
-          { name: "피클 데스크 정리본", note: "작업 환경·워크플로우 자동화 레퍼런스", url: "https://wandering-mile-86e.notion.site/42a98dec8eed8101aa6bf7c0bd3db965" },
-          { name: "PhoneBox 설치 가이드", note: "PC-모바일 AI 연동 환경 구축 안내", url: "https://cake-catboat-772.notion.site/PC-PhoneBox-AI-429bca7f920681068739cedccaaa5e9e" },
-          { name: "테일스케일 맥미니-윈도우 GPU PDF", note: "맥미니와 윈도우 GPU 머신을 Tailscale로 묶는 가이드", url: "https://drive.google.com/file/d/1Sg_EWeFlnmo2hjX_IZK0GmFptKyQ_ZwW/view" }
+        sections: [
+          {
+            id: "model-split",
+            heading: "LTX-2.5 vs Wan 2.2 언제 무엇을 쓸까",
+            table: {
+              headers: ["항목", "LTX-2.5 (Lightricks)", "Wan 2.2 (Alibaba)"],
+              rows: [
+                ["파라미터 / 구조", "22B 듀얼 스트림 + Gemma 인코더", "27B MoE (활성 14B) · Apache 2.0"],
+                ["해상도 / 프레임", "네이티브 4K HDR · 최대 50fps", "720p 중심 · 16~24fps"],
+                ["핵심 강점", "영상+대사+효과음 동시 생성, 멀티샷, 자동 길이", "8GB 저사양 실행, 오디오 구동 립싱크(S2V)"],
+                ["길이 제어", "Auto Duration 자동 예측", "Extend 1회당 77프레임(약 4.81초) 연장"],
+                ["추천 용도", "시네마틱 컷, 다중 앵글 일관성, 상업용 4K", "녹음 나레이션/노래 립싱크, 가벼운 테스트"]
+              ]
+            }
+          },
+          {
+            id: "vram-guide",
+            heading: "내 GPU VRAM별 최적 세팅 조합표",
+            table: {
+              headers: ["VRAM 등급", "대표 GPU", "추천 파이프라인"],
+              rows: [
+                ["8GB ~ 12GB", "RTX 3060 / 4060 / 4070", "Wan 2.2 고압축 VAE 또는 GGUF + 4스텝 Lightning LoRA (Step 4, CFG 1.0)"],
+                ["16GB ~ 24GB", "RTX 4080 / 4090 (24G)", "LTX-2.5 INT8/NVFP4 경량 모델 + Comfy VAE / 립싱크 컷만 Wan 2.2 S2V FP8"],
+                ["24GB ~ 32GB+", "RTX 4090 / 5090", "LTX-2.5 DFR 풀 파이프라인 + 픽셀 업스케일러 LoRA 강도 0.5 (네이티브 4K HDR)"]
+              ]
+            }
+          }
+        ],
+        steps: [
+          { title: "1. ComfyUI 최신 업데이트 및 공식 템플릿 로드", desc: "ComfyUI를 최신 버전으로 올린 뒤 상단 Templates → Video 메뉴에서 LTX-2.5(4종) 또는 Wan 2.2 공식 템플릿을 클릭해 노드 그래프를 불러옵니다." },
+          { title: "2. 경량 양자화 모델 4개 폴더 배치", desc: "diffusion_models(INT8/NVFP4 또는 S2V 14B FP8), text_encoders(Gemma/UMT5), audio_encoders(Wav2Vec), vae 및 upscale_models 폴더에 맞춰 넣습니다." },
+          { title: "3. VRAM 부족 오류 예방 및 초안 고속 렌더링", desc: "기본 Video VAE는 오프로드가 안 되므로 메모리 에러 시 Comfy VAE 로더로 변경하고, 초안 검수 단계에서는 4스텝 Lightning LoRA(Step 4, CFG 1.0)를 활용합니다." }
+        ],
+        caveat: "처음부터 4K 50fps 풀 파이프라인으로 돌리면 대기 시간이 길어집니다. 4스텝 초안으로 구도와 움직임을 먼저 확정한 뒤 최종 컷만 업스케일링하세요.",
+        prompt: "내 그래픽카드는 [GPU 모델 / VRAM GB]이고 만들고 싶은 영상은 [예: 15초 시네마틱 제품 소개 + 대사]야.\nLTX-2.5와 Wan 2.2 중 적합한 조합과 ComfyUI 프롬프트(카메라 무빙 + 대사 + 배경음 포함)를 영문으로 작성해 줘.",
+        refs: [
+          { label: "LTX-2.5 × Wan 2.2 ComfyUI 로컬 0원 실전 세팅 (AI Trend)", url: "https://www.youtube.com/watch?v=T-sWw1_OXyA" },
+          { label: "LTX-2.5 공식 비교 문서 (ltx.io)", url: "https://ltx.io/alternatives/wan-2-2" },
+          { label: "ComfyUI LTX-2.5 공식 안내 (comfy.org)", url: "https://comfy.org/ltx-2.5/" }
         ]
       },
       {
-        id: "premiere-ae-sourcepack",
-        num: "04",
-        category: "소스팩",
-        title: "프리미어·에펙 필수 플러그인 & 무료 소스팩",
-        summary: "예능 자막 트랜지션, 모션 플러그인, 무료 한글 폰트, 50GB 대용량 전송까지 편집실 필수 상비약 모음.",
-        steps: [
-          "1️⃣ 0202Transition과 Motionsfly·오쓸모션을 설치해 반복 자막·모션 작업 시간을 절반으로 줄입니다.",
-          "2️⃣ 페어타입파운더리 무료 한글 폰트로 썸네일·자막 톤앤매너를 통일합니다.",
-          "3️⃣ 클라이언트 납품이나 대용량 원본 전달은 스위스트랜스퍼(최대 50GB)로 깔끔하게 공유합니다."
+        id: "claude-netflix-docu",
+        section: "실전 가이드",
+        readTime: "읽기 5분",
+        date: "2026.12.09",
+        version: "v1.0",
+        title: "클로드 × 구글 플로우로 넷플릭스급 역사 다큐 6단계 제작법",
+        deck: "AI에게 '다큐 만들어 줘'라고 바로 시키면 팩트 오류와 깨진 영어 자막으로 크레딧만 날립니다. 팩트체크→기록사진→재연영상→자동편집까지 검증된 6단계 공정.",
+        tags: ["Claude", "Google Flow", "다큐멘터리", "저비용 제작"],
+        summary: [
+          "핵심은 '생성 전 팩트체크와 실제 기록사진 확보'입니다. 두 군데 이상 교차 검증된 사실만 대본에 넣고, 출처마다 다른 숫자는 과감히 제외합니다.",
+          "구글 플로우 기준 16:9 · 720p · 8초 영상 1컷에 24크레딧이 들며, 재연 영상 6컷 총 144크레딧(월 7,500원 AI Plus 200크레딧 내)으로 다큐 1편을 완성할 수 있습니다.",
+          "내레이션 대본의 숫자는 AI 음성 오독을 막기 위해 '59명' 대신 '쉰아홉 명'처럼 한글로 풀어서 작성하는 것이 실전 노하우입니다."
         ],
-        tip: "새 플러그인을 설치하기 전에 현재 프리미어/에펙 프로젝트 템플릿을 백업해 두면 버전 업데이트 시 오류를 예방할 수 있습니다.",
-        prompt: "프리미어 프로와 애프터 이펙트에서 [예능형 정보 유튜브] 채널용 기본 템플릿을 만들려 해.\n트랜지션, 자막 폰트 계층(제목/본문/강조), 납품 체크리스트를 1페이지 규격서로 정리해 줘.",
-        links: [
-          { name: "프리미어 2027 Lumetri 복구", note: "색보정 패널 오류·초기화 대응 트러블슈팅", url: "https://m.blog.naver.com/PostView.naver?blogId=bokjjeong&logNo=224501097942" },
-          { name: "0202Transition 예능자막효과", note: "무료 예능 자막·전환 효과 플러그인", url: "https://m.blog.naver.com/PostView.naver?blogId=bokjjeong&logNo=224453386574" },
-          { name: "오쓸모션 30일 무료체험", note: "국내 제작자용 모션 그래픽 프리셋 체험", url: "https://1053studio.co.kr/trial.html" },
-          { name: "Motionsfly AE/PR 플러그인", note: "애프터이펙트·프리미어용 모션 툴킷", url: "https://motionsfly-plugin.netlify.app/" },
-          { name: "페어타입파운더리 무료 한글 폰트", note: "영상 자막·타이틀에 잘 어울리는 한글 서체", url: "https://peartype.kr/" },
-          { name: "스위스트랜스퍼 50GB 가이드", note: "회원가입 없이 대용량 영상 원본 전송하는 법", url: "https://app.notion.com/p/29-50GB-2-4131491be87981f1bcf1c617743aae9d" }
+        sections: [
+          {
+            id: "cost-table",
+            heading: "다큐 1편 제작 원가 및 세팅 기준",
+            table: {
+              headers: ["구성 요소", "사용 도구 / 기준", "소요 비용·크레딧"],
+              rows: [
+                ["기획·팩트체크·대본", "Claude (다큐 워크플로우 프롬프트)", "기존 구독 활용"],
+                ["실제 기록 사진 (9장 내외)", "미 해군 아카이브 등 퍼블릭 도메인", "0원 (저작권 무료)"],
+                ["AI 재연 영상 (6컷 × 8초)", "Google Flow (16:9, 720p, 8초 = 24크레딧)", "총 144크레딧 (AI Plus 월 7,500원 내 해결)"],
+                ["내레이션 음성", "차분한 저음 다큐 보이스", "약 4크레딧 미만"]
+              ]
+            }
+          }
+        ],
+        steps: [
+          { title: "1. 뼈대 설계 (위기·결정·결과 + 핵심 숫자 3개)", desc: "한 줄 주제를 넣고 다큐 제목, 첫 3초 훅, 화면에 크게 띄울 핵심 숫자 3개(예: 정원 59명 / 탑승 14,000명 / 희생 0명)를 먼저 확정합니다." },
+          { title: "2. 2개 이상 교차 출처 팩트체크", desc: "검색으로 사실을 대조해 2곳 이상 일치하는 내용만 '확정' 표에 넣고, 자료마다 엇갈리는 날짜·표현은 '보류'로 빼서 신뢰도를 지킵니다." },
+          { title: "3. 퍼블릭 도메인 실제 기록 사진 수집", desc: "다큐의 설득력은 진짜 사진에서 나옵니다. 출처와 저작권 무료 여부가 확인된 기록 사진 7~10장을 먼저 내려받습니다." },
+          { title: "4. 사진이 없는 결정적 장면만 AI 재연 (8초 단위)", desc: "4초 장면 2개를 묶어 8초 컷으로 생성하되, 크레딧 낭비를 막기 위해 한 번에 1컷씩 확인하며 진행합니다." },
+          { title: "5. 한글 풀이 내레이션 대본 작성", desc: "확정된 사실만으로 장면별 대본을 쓰고, 연도·인원수 등 숫자는 TTS 발음 오류 방지를 위해 한글 발음대로 풀어 적습니다." },
+          { title: "6. 기록사진 줌인 + 자막·지도 합성 후 프리뷰 검수", desc: "최종 렌더링 전 장면 썸네일 시트로 오타나 어색한 컷을 한 번에 점검한 뒤 출력합니다." }
+        ],
+        caveat: "영상 프롬프트에 날짜나 지명을 넣으면 화면 구석에 깨진 영어 글자가 찍힐 수 있습니다. 이럴 땐 크레딧을 써서 다시 뽑지 말고 화면을 살짝 확대(크롭)해 잘라내는 것이 경제적입니다.",
+        prompt: "주제: [다큐멘터리 주제 입력]\n아래 6단계 순서 중 1~2단계만 먼저 실행해 줘.\n1) 위기·결정·결과 3막 구조와 화면 강조용 핵심 숫자 3개 설계\n2) 교차 검증이 필요한 사실 항목을 [확정 / 확인 필요] 표로 정리",
+        refs: [
+          { label: "클로드로 넷플릭스급 역사 다큐 만드는 법 (유교수의 AI 캠퍼스)", url: "https://www.youtube.com/watch?v=-t-YcrkQYoo" },
+          { label: "클로드 영상 프롬프트 703개 라이브러리", url: "https://sdk-kim-builds.com/guides/claude-opus-video-prompts-703/" },
+          { label: "CutPilot 프리미어 자동 컷·자막 도구", url: "https://seungwoo-irl.vercel.app/cutpilot.html" }
         ]
       },
       {
-        id: "content-seo-prompts",
-        num: "05",
-        category: "프롬프트",
-        title: "콘텐츠 기획·SEO·캐릭터·보이스 실전 가이드",
-        summary: "미스터비스트식 첫 5초 기획부터 블로그→숏폼 전환, 구글 SEO 유입, AI 캐릭터 시트와 보이스 스튜디오까지.",
-        steps: [
-          "1️⃣ 미스터비스트 기획 체크리스트로 제목·썸네일·첫 5초 훅을 촬영 전에 먼저 확정합니다.",
-          "2️⃣ 발행한 블로그 글을 AI 숏폼 3가지 패턴으로 재가공하고 OpenSEO 원칙으로 검색 유입을 붙입니다.",
-          "3️⃣ 고정 캐릭터나 내레이션이 필요할 땐 AI 캐릭터 시트 제작법과 보이스스튜디오로 일관성을 맞춥니다."
+        id: "ai-agent-orchestration",
+        section: "실전 가이드",
+        readTime: "읽기 6분",
+        date: "2026.12.09",
+        version: "v1.0",
+        title: "무료 AI 에이전트 사단 오케스트레이션 + Cloudflare Code Mode MCP",
+        deck: "여러 AI 앱을 오가며 중복 지시하는 피로를 없애는 노션 공용 DB 보고 체계와, 1,000토큰으로 수천 개 API를 연결하는 Cloudflare Code Mode MCP 원리.",
+        tags: ["AI 오케스트레이션", "노션 DB", "Code Mode MCP", "자동화"],
+        summary: [
+          "AI 앱마다 강점과 사용량 한도가 다릅니다. 똑똑하지만 사용량이 빨리 닳는 AI는 '사단장(총괄 지시·보고)'으로 두고, 반복 실무는 사용량이 넉넉한 AI에게 분배해야 합니다.",
+          "노션에 '공용 활동 DB'와 '일일 보고서'를 두면 에이전트 간 중복 작업을 막고, 사용자는 아침에 '보고서' 한마디와 댓글 피드백만으로 전체를 통제할 수 있습니다.",
+          "개발·자동화 확장 단계에서는 Cloudflare Code Mode MCP를 쓰면 수천 개 도구를 컨텍스트에 다 올리지 않고 search()·execute() 2개 도구(약 1,000토큰)로 압축해 비용과 오류를 크게 줄일 수 있습니다."
         ],
-        tip: "글 1편을 쓸 때부터 '숏폼 대본 3줄 요약'과 '검색용 질문형 소제목'을 같이 적어 두면 블로그와 영상 채널을 동시에 키우기 쉽습니다.",
-        prompt: "주제: [여기에 주제 입력]\n1) 미스터비스트 스타일 클릭률 높은 제목 3개와 첫 5초 훅\n2) 구글 SEO용 블로그 목차(H2 4개)\n3) 이 글을 45초 AI 숏폼으로 바꿀 내레이션 대본\n을 한 번에 작성해 줘.",
-        links: [
-          { name: "미스터비스트 기획 스킬", note: "제목과 첫 5초 이탈을 잡는 기획 체크리스트", url: "https://moodmode.ai/column/mrbeast-title-first-five-check" },
-          { name: "블로그 글 → AI 숏폼 3가지", note: "텍스트 콘텐츠를 숏폼 영상으로 전환하는 3가지 워크플로우", url: "https://www.naeo.kr/blog/guide/blog-to-ai-shorts" },
-          { name: "OpenSEO 구글 방문자 늘리기", note: "구글 검색 유입을 높이는 실전 SEO 전략", url: "https://engmax.dev/g/openseo-google-traffic" },
-          { name: "AI 캐릭터 시트 제작법", note: "일관된 얼굴·의상을 유지하는 AI 캐릭터 시트 가이드", url: "https://m.blog.naver.com/PostView.naver?blogId=cutovenai&logNo=224467688709" },
-          { name: "보이스스튜디오 설치·사용법", note: "자연스러운 AI 음성 생성·내레이션 세팅 가이드", url: "https://app.notion.com/p/429f7cee9cff80e49758ca34552e6793" }
+        sections: [
+          {
+            id: "orchestration-architecture",
+            heading: "노션 공용 DB 기반 AI 사단 구조",
+            paragraphs: [
+              "여러 무료 AI 앱을 따로 쓰면 어제 A 에이전트가 끝낸 일을 오늘 B 에이전트가 처음부터 다시 찾는 문제가 생깁니다. 이를 막으려면 모든 에이전트가 읽고 쓰는 <strong>단일 기록장(노션 공용 활동 DB)</strong>이 필요합니다.",
+              "실무에서는 국내 계정 보안이 민감한 작업(네이버 등)과 단순 소재 발굴·초안 작성 작업을 담당 에이전트별로 분리하고, 작업 완료 시 반드시 결과와 증빙 링크를 DB에 남기게 규칙을 고정합니다."
+            ]
+          },
+          {
+            id: "code-mode-mcp",
+            heading: "심화: Cloudflare Code Mode MCP가 주목받는 이유",
+            paragraphs: [
+              "기존 MCP 방식은 연결할 API가 늘어날수록 수백~수천 개의 도구 정의를 매번 프롬프트에 실어야 해 컨텍스트가 금방 포화됩니다. Cloudflare가 2026년 공개한 <strong>서버 사이드 Code Mode MCP</strong>는 이 문제를 뒤집었습니다.",
+              "에이전트에게 노출하는 도구는 단 두 개(<code>search()</code>, <code>execute()</code>)뿐입니다. 약 1,000토큰만으로 Cloudflare API 2,500여 개 엔드포인트 전체를 필요할 때 찾아 TypeScript 코드로 실행하며, OAuth 2.1로 사용자가 승인한 최소 권한만 부여합니다."
+            ]
+          }
+        ],
+        steps: [
+          { title: "1. 추론 모델로 노션 공용 DB·보고서 틀 먼저 구축", desc: "실무 에이전트에게 틀까지 짜게 하면 양식이 계속 흔들립니다. 추론 성능이 높은 모델에 노션을 연결해 표준 활동 DB와 보고서 템플릿을 한 번에 생성합니다." },
+          { title: "2. 사용 중인 각 AI 에이전트 '능력·권한 인터뷰'", desc: "각 AI 채팅창에 가능한 루틴, 연동 권한, 사용량 제한을 직접 물어본 뒤 답변을 모아 역할 분배표를 설계합니다." },
+          { title: "3. 사단장 임명 + 실무 멤버 수신·증빙 규칙 고정", desc: "사단장에게는 요약 보고와 검수만 맡기고, 실무 멤버에게는 '지시 확인 → 실행 → 결과·증빙 기록' 3단계를 의무화합니다." },
+          { title: "4. 노션 댓글 피드백 & 예외 규칙 누적", desc: "'얼굴 노출 제외', '최근 20개 중복 금지' 같은 운영 기준은 채팅 대신 노션 규칙 문서에 누적해 재발을 막습니다." }
+        ],
+        caveat: "에이전트 확인 주기를 15분처럼 너무 짧게 잡으면 오후가 되기 전에 무료 사용량이 모두 소진됩니다. 업무 중요도에 따라 하루 2~4회 배치 주기로 조절하세요.",
+        prompt: "나는 여러 AI 에이전트를 하나의 팀으로 운영하려 해.\n노션에 아래 3개 데이터베이스/페이지 구조를 설계해 줘:\n1) 공용 활동 로그 DB (담당 AI, 상태, 결과 링크, 검수 여부)\n2) 매일 아침 확인용 1페이지 요약 보고서 템플릿\n3) 절대 어기면 안 되는 운영 규칙(중복 방지, 금지 소재) 문서",
+        refs: [
+          { label: "무료 AI 에이전트 사단 만들기 세팅법 (김동글)", url: "https://www.youtube.com/watch?v=Ln7dFRvm5-0" },
+          { label: "Cloudflare 공식 블로그: Code Mode MCP (1000토큰으로 전체 API 제어)", url: "https://blog.cloudflare.com/code-mode-mcp/" },
+          { label: "클라우드플레어 코드 모드 MCP 실전 가이드", url: "https://sdk-kim-builds.com/guides/cloudflare-code-mode-mcp/" }
         ]
       },
       {
-        id: "github-opensource-list",
-        num: "06",
-        category: "리스트",
-        title: "깃허브 급상승·오픈소스·AI 학습 로드맵 5선",
-        summary: "매주 놓치기 아까운 깃허브 무료 프로젝트, 오픈 디자인 리소스, AI 자동화·마케팅, 클로드 학습 순서 모음.",
-        steps: [
-          "1️⃣ 깃허브 무료 급상승 TOP 9과 오픈 디자인에서 이번 주 실무에 바로 붙일 오픈소스를 체크합니다.",
-          "2️⃣ AGI수달에서 AI 자동화·마케팅 트렌드 사례를 스캔해 내 프로젝트에 적용할 아이디어를 뽑습니다.",
-          "3️⃣ 체계적인 학습이 필요할 땐 클로드 공부 순서(CUE)와 Opkle 원데이 클래스로 기초를 다집니다."
+        id: "opensource-media-roadmap-2026",
+        section: "학습 가이드",
+        readTime: "읽기 5분",
+        date: "2026.12.09",
+        version: "v1.0",
+        title: "2026 무료 오픈소스 음성인식·영상편집·숏폼 자동화 3주 학습 로드맵",
+        deck: "유료 API와 구독료를 대체하는 2026년 핵심 오픈소스 3종(Transcribe 2 · OpenCut · MoneyPrinterTurbo)의 성능 수치와 입문자 단계별 학습 순서.",
+        tags: ["Transcribe 2", "OpenCut", "MoneyPrinterTurbo", "입문 로드맵"],
+        summary: [
+          "Cohere Transcribe 2(Apache 2.0)는 한국어 오류율 2.28%, 소음 회의실 13.25%로 기존 Whisper(20.29%)와 유료 ElevenLabs(21.5%)를 앞서는 무료 오픈소스 음성인식 모델입니다.",
+          "OpenCut(MIT)은 워터마크·계정·구독 없이 오프라인으로 동작하는 오픈소스 캡컷 대안이며, MoneyPrinterTurbo(MIT, 74k+ Stars)는 주제 입력만으로 대본·TTS·자막·숏폼을 일괄 생성합니다.",
+          "1주차 음성인식(자막 자동화) → 2주차 오프라인 편집(OpenCut) → 3주차 대량 숏폼 파이프라인(MoneyPrinterTurbo) 순으로 익히면 구독료를 최소화한 개인 제작실이 완성됩니다."
         ],
-        tip: "레퍼런스 링크는 저장만 하면 잊혀집니다. 마음에 드는 링크를 찾으면 '오늘 15분 안에 써볼 1개'만 골라 바로 실행해 보세요.",
-        prompt: "나는 AI 자동화·영상·블로그를 함께 운영하는 1인 크리에이터야.\n이번 주에 오픈소스 1개를 골라 내 업무에 붙이려 해. '설치 난이도 / 예상 시간 절감 / 수익화 연결성' 3가지 기준으로 평가표를 만들어 줘.",
-        links: [
-          { name: "깃허브 무료 급상승 TOP 9", note: "주목할 만한 무료 오픈소스 프로젝트 큐레이션", url: "https://rebornlabs.kr/ghtop9" },
-          { name: "오픈 디자인 가이드 057", note: "실무에 바로 쓰는 오픈 디자인 리소스 정리", url: "https://www.trendcore.co.kr/guide/057" },
-          { name: "AGI수달 AI 자동화·마케팅", note: "AI 자동화 및 마케팅 실전 사례 아카이브", url: "https://agisudal.vercel.app/" },
-          { name: "클로드 공부 순서 CUE", note: "입문부터 실무까지 클로드 학습 커리큘럼", url: "https://upax.liveklass.com/classes/324595" },
-          { name: "Opkle 원데이 디자인·영상 클래스", note: "짧고 밀도 있게 배우는 디자인·영상 실습", url: "https://opkle.app/abstract/study" }
+        sections: [
+          {
+            id: "stt-benchmark",
+            heading: "1단계 핵심: Cohere Transcribe 2 성능 벤치마크",
+            table: {
+              headers: ["테스트 항목", "Transcribe 2 (무료)", "Whisper (무료)", "ElevenLabs (유료)"],
+              rows: [
+                ["영어 7개 벤치마크 오류율", "4.39% (Nano 5.2%)", "7.84%", "5%대 (Nano보다 높음)"],
+                ["한국어 다국어 시험 오류율", "2.28%", "Transcribe 2 대비 열세", "동급 수준"],
+                ["소음·겹침 회의실 환경 오류율", "13.25%", "20.29%", "21.5%"],
+                ["주요 내장 기능", "단어별 타임스탬프, 언어 자동 감지, 말버릇 제거 모드", "다국어 지원", "유료 API 기반"]
+              ]
+            }
+          },
+          {
+            id: "oss-stack",
+            heading: "오픈소스 3종 역할 정리",
+            paragraphs: [
+              "<strong>Transcribe 2</strong>는 Apache 2.0 라이선스로 상업적 활용이 가능하며, 4.5억 파라미터의 Nano 버전은 일반 노트북에서도 빠르게 돌아갑니다. 브라우저 데모나 윈도우/맥 오픈소스 앱에서 바로 테스트할 수 있습니다.",
+              "<strong>OpenCut</strong>은 타임라인·키프레임·색보정·4K/ProRes 내보내기까지 로컬 오프라인으로 제공하며, Rust 코어 기반 차세대 버전에서 에이전트용 MCP 서버와 헤드리스 배치 렌더링까지 확장 중입니다.",
+              "<strong>MoneyPrinterTurbo</strong>는 LLM 대본 생성 → Pexels 스톡 매칭 → Edge TTS 음성 → Whisper 자막 싱크 → FFmpeg 렌더링까지 한 번에 연결하는 숏폼 자동화 파이프라인입니다."
+            ]
+          }
+        ],
+        steps: [
+          { title: "1주차 · 자막 & 회의록 자동화 (Transcribe 2)", desc: "허깅페이스 공식 데모에 내 5분짜리 녹음 파일을 올려 '말버릇 제거 모드'와 단어별 타임스탬프 정확도를 직접 검증합니다." },
+          { title: "2주차 · 오프라인 편집 루틴 전환 (OpenCut)", desc: "기존 숏폼 1편을 OpenCut으로 편집·내보내기(H.264/9:16 프리셋)해 워터마크 없는 무료 편집 워크플로우를 손에 익힙니다." },
+          { title: "3주차 · 숏폼 배치 자동화 실험 (MoneyPrinterTurbo)", desc: "Python 3.11+ 또는 Docker로 로컬에 띄워, 내 블로그 글 요약본을 입력해 하루 1편 숏폼 초안 생성 파이프라인을 테스트합니다." }
+        ],
+        caveat: "Transcribe 2는 녹음된 파일 받아쓰기에 최적화되어 있어 '실시간 동시 자막'과 '다중 화자 분리'는 기본 지원하지 않습니다. 다인 회의록에는 별도 화자 분리 도구를 함께 붙이세요.",
+        prompt: "나는 1인 콘텐츠 크리에이터야.\nTranscribe 2(자막) + OpenCut(편집) + MoneyPrinterTurbo(숏폼 초안) 3가지를 내 주간 제작 일정에 끼워 넣는 3주 실습 계획표를 하루 30분 기준으로 짜줘.",
+        refs: [
+          { label: "Cohere Transcribe 2 한국어 성능·사용법 분석 (성공지식백과)", url: "https://www.youtube.com/watch?v=hAYKLC6L5Og" },
+          { label: "OpenCut 공식 GitHub 저장소 (오픈소스 캡컷 대안)", url: "https://github.com/opencut-app/opencut" },
+          { label: "MoneyPrinterTurbo 공식 GitHub README", url: "https://github.com/harry0703/MoneyPrinterTurbo/blob/main/README-en.md" },
+          { label: "클로드 공부 순서 CUE 학습 커리큘럼", url: "https://upax.liveklass.com/classes/324595" }
         ]
       }
     ];
 
-    const CATEGORIES = ["전체", "가이드", "스킬", "소스팩", "프롬프트", "리스트"];
-    let activeCategory = "전체";
+    const SECTIONS = ["전체", "정보 페이지", "실전 가이드", "학습 가이드"];
+    let activeSection = "전체";
     let searchQuery = "";
 
     const hubView = document.getElementById("hubView");
-    const detailView = document.getElementById("detailView");
+    const readerView = document.getElementById("readerView");
     const tabsEl = document.getElementById("categoryTabs");
-    const gridEl = document.getElementById("cardGrid");
+    const gridEl = document.getElementById("articleGrid");
     const searchInput = document.getElementById("searchInput");
+    const progressBar = document.getElementById("progressBar");
+    const themeToggle = document.getElementById("themeToggle");
+    const themeLabel = document.getElementById("themeLabel");
 
+    // Theme Init & Toggle
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeLabel.textContent = theme === "dark" ? "다크" : "라이트";
+      localStorage.setItem("jayden_theme", theme);
+    }
+    const savedTheme = localStorage.getItem("jayden_theme");
+    const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(savedTheme || (systemDark ? "dark" : "light"));
+
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // Tabs & Grid
     function renderTabs() {
-      tabsEl.innerHTML = CATEGORIES.map(cat => `
-        <button class="tab-btn ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>
+      tabsEl.innerHTML = SECTIONS.map(sec => `
+        <button class="tab-btn ${sec === activeSection ? "active" : ""}" data-sec="${sec}">${sec}</button>
       `).join("");
       tabsEl.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          activeCategory = btn.dataset.cat;
+          activeSection = btn.dataset.sec;
           renderTabs();
-          renderCards();
+          renderGrid();
         });
       });
     }
 
-    function renderCards() {
+    function renderGrid() {
       const q = searchQuery.trim().toLowerCase();
-      const filtered = GUIDES.filter(g => {
-        const matchCat = activeCategory === "전체" || g.category === activeCategory;
-        if (!matchCat) return false;
+      const list = ARTICLES.filter(a => {
+        const matchSec = activeSection === "전체" || a.section === activeSection;
+        if (!matchSec) return false;
         if (!q) return true;
-        const inGuide = (g.title + " " + g.summary + " " + g.category).toLowerCase().includes(q);
-        const inLinks = g.links.some(l => (l.name + " " + l.note).toLowerCase().includes(q));
-        return inGuide || inLinks;
+        const hay = [a.title, a.deck, a.section, ...a.tags, ...a.summary].join(" ").toLowerCase();
+        return hay.includes(q);
       });
 
-      if (!filtered.length) {
-        gridEl.innerHTML = `<div class="empty-state">검색 조건에 맞는 플레이북이 없습니다. 다른 키워드로 찾아보세요.</div>`;
+      if (!list.length) {
+        gridEl.innerHTML = `<div class="empty">조건에 맞는 발행 아티클이 없습니다. 다른 키워드로 검색해 보세요.</div>`;
         return;
       }
 
-      gridEl.innerHTML = filtered.map(g => `
-        <article class="archive-card" data-id="${g.id}" tabindex="0" role="button">
+      gridEl.innerHTML = list.map(a => `
+        <article class="article-card" data-id="${a.id}" tabindex="0" role="button">
           <div>
-            <div class="card-top">
-              <span class="card-num">PLAYBOOK ${g.num}</span>
-              <span class="card-badge">${g.category} · ${g.links.length}종</span>
+            <div class="card-meta">
+              <span class="pill">${a.section}</span>
+              <span>${a.readTime} · ${a.version}</span>
             </div>
-            <h2 class="card-title">${g.title}</h2>
-            <p class="card-desc">${g.summary}</p>
+            <h2 class="card-title">${a.title}</h2>
+            <p class="card-deck">${a.deck}</p>
+            <div class="tag-row">
+              ${a.tags.map(t => `<span class="mini-tag">#${t}</span>`).join("")}
+            </div>
           </div>
-          <div class="card-footer">
-            <span>링크 ${g.links.length}개 + 실전 프롬프트</span>
-            <span>자세히 보기 →</span>
+          <div class="card-foot">
+            <span>${a.date}</span>
+            <span class="read-more">아티클 읽기 →</span>
           </div>
         </article>
       `).join("");
 
-      gridEl.querySelectorAll(".archive-card").forEach(card => {
-        const open = () => openGuide(card.dataset.id);
+      gridEl.querySelectorAll(".article-card").forEach(card => {
+        const open = () => openArticle(card.dataset.id);
         card.addEventListener("click", open);
-        card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+        card.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+        });
       });
     }
 
-    function openGuide(id) {
-      const g = GUIDES.find(item => item.id === id);
-      if (!g) return;
+    function openArticle(id) {
+      const a = ARTICLES.find(item => item.id === id);
+      if (!a) return;
 
-      detailView.innerHTML = `
-        <div class="back-bar">
-          <button class="back-btn" id="backToHub">← 아카이브로 돌아가기</button>
-          <span class="back-meta">PLAYBOOK ${g.num} · ${g.category} (${g.links.length}종)</span>
-        </div>
+      const tocItems = [
+        ...a.sections.map(s => ({ id: s.id, label: s.heading })),
+        { id: "action-steps", label: "실전 적용 단계" },
+        { id: "copy-prompt", label: "바로 쓰는 프롬프트" },
+        { id: "references", label: "분석 원문 출처" }
+      ];
 
-        <div class="detail-header">
-          <span class="card-badge">${g.category}</span>
-          <h1>${g.title}</h1>
-          <p>${g.summary}</p>
-        </div>
-
-        <div class="section-block">
-          <div class="section-head">
-            <span class="section-num">01</span>
-            <h2>추천 적용 순서</h2>
+      const sectionsHtml = a.sections.map(s => `
+        <h2 id="${s.id}">${s.heading}</h2>
+        ${(s.paragraphs || []).map(p => `<p>${p}</p>`).join("")}
+        ${s.table ? `
+          <div class="table-wrap">
+            <table>
+              <thead><tr>${s.table.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+              <tbody>
+                ${s.table.rows.map(r => `<tr>${r.map((c, idx) => `<td>${idx === 0 ? `<strong>${c}</strong>` : c}</td>`).join("")}</tr>`).join("")}
+              </tbody>
+            </table>
           </div>
-          <div class="step-list">
-            ${g.steps.map(s => `<div class="step-item">${s}</div>`).join("")}
-          </div>
-          <details class="tip-box">
-            <summary>💡 제이든의 실전 팁 펼쳐보기</summary>
-            <p>${g.tip}</p>
-          </details>
-        </div>
+        ` : ""}
+      `).join("");
 
-        <div class="section-block">
-          <div class="section-head">
-            <span class="section-num">02</span>
-            <h2>엄선 링크 모음 (${g.links.length}개)</h2>
-          </div>
-          <div class="link-list">
-            ${g.links.map(l => `
-              <a class="link-card" href="${l.url}" target="_blank" rel="noopener noreferrer">
-                <div>
-                  <div class="link-name">${l.name}</div>
-                  <div class="link-note">${l.note}</div>
+      readerView.innerHTML = `
+        <button class="back-link" id="backBtn" type="button">← 전체 발행 목록으로</button>
+        <div class="reader-layout">
+          <article class="prose">
+            <header class="article-header">
+              <span class="pill">${a.section}</span>
+              <h1>${a.title}</h1>
+              <p class="article-subtitle">${a.deck}</p>
+              <div class="meta-strip">
+                <span>발행일 ${a.date}</span>
+                <span>·</span>
+                <span>${a.readTime}</span>
+                <span>·</span>
+                <span>버전 ${a.version}</span>
+              </div>
+            </header>
+
+            <div class="summary-box">
+              <div class="summary-title">핵심 요약</div>
+              <ul>${a.summary.map(line => `<li>${line}</li>`).join("")}</ul>
+            </div>
+
+            ${sectionsHtml}
+
+            <h2 id="action-steps">실전 적용 단계</h2>
+            <div class="step-cards">
+              ${a.steps.map((st, idx) => `
+                <div class="step-card">
+                  <span class="step-badge">${idx + 1}</span>
+                  <div>
+                    <h3>${st.title}</h3>
+                    <p>${st.desc}</p>
+                  </div>
                 </div>
-                <span class="link-arrow">열기 ↗</span>
-              </a>
-            `).join("")}
-          </div>
-        </div>
+              `).join("")}
+            </div>
 
-        <div class="section-block">
-          <div class="section-head">
-            <span class="section-num">03</span>
-            <h2>바로 써먹는 복사 프롬프트</h2>
-          </div>
-          <div class="prompt-box" id="promptText"><button class="copy-btn" id="copyPromptBtn">복사</button>${g.prompt}</div>
+            <div class="caveat-box">
+              <strong>실무 주의사항</strong>
+              ${a.caveat}
+            </div>
+
+            <h2 id="copy-prompt">바로 쓰는 프롬프트</h2>
+            <div class="prompt-wrap"><button class="copy-btn" id="copyPromptBtn" type="button">복사</button>${a.prompt}</div>
+
+            <h2 id="references">분석에 활용한 2026 원문 출처</h2>
+            <div class="ref-list">
+              ${a.refs.map(r => `
+                <a class="ref-item" href="${r.url}" target="_blank" rel="noopener noreferrer">
+                  <span>${r.label}</span>
+                  <span>원문 ↗</span>
+                </a>
+              `).join("")}
+            </div>
+          </article>
+
+          <aside class="toc">
+            <div class="toc-title">목차</div>
+            ${tocItems.map(t => `<a href="#${t.id}">${t.label}</a>`).join("")}
+          </aside>
         </div>
       `;
 
       hubView.classList.add("hidden");
-      detailView.classList.remove("hidden");
+      readerView.classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
-      history.replaceState(null, "", "#" + g.id);
+      history.replaceState(null, "", "#" + a.id);
 
-      document.getElementById("backToHub").addEventListener("click", showHub);
-      document.getElementById("copyPromptBtn").addEventListener("click", async (e) => {
+      document.getElementById("backBtn").addEventListener("click", showHub);
+      document.getElementById("copyPromptBtn").addEventListener("click", async e => {
         const btn = e.currentTarget;
         try {
-          await navigator.clipboard.writeText(g.prompt);
+          await navigator.clipboard.writeText(a.prompt);
           btn.textContent = "복사됨!";
           setTimeout(() => { btn.textContent = "복사"; }, 1800);
         } catch {
-          btn.textContent = "수동 복사 필요";
+          btn.textContent = "복사 실패";
         }
       });
     }
 
     function showHub() {
-      detailView.classList.add("hidden");
+      readerView.classList.add("hidden");
       hubView.classList.remove("hidden");
-      history.replaceState(null, "", "#archive");
+      progressBar.style.width = "0%";
+      history.replaceState(null, "", "#home");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     document.getElementById("brandHome").addEventListener("click", showHub);
     searchInput.addEventListener("input", e => {
       searchQuery = e.target.value;
-      renderCards();
+      renderGrid();
+    });
+
+    window.addEventListener("scroll", () => {
+      if (readerView.classList.contains("hidden")) {
+        progressBar.style.width = "0%";
+        return;
+      }
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+      progressBar.style.width = pct + "%";
     });
 
     renderTabs();
-    renderCards();
+    renderGrid();
 
-    const initialHash = location.hash.replace("#", "");
-    if (GUIDES.some(g => g.id === initialHash)) {
-      openGuide(initialHash);
+    const hash = location.hash.replace("#", "");
+    if (ARTICLES.some(a => a.id === hash)) {
+      openArticle(hash);
     }
   </script>
 </body>

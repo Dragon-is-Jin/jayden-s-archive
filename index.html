@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JAYDEN'S ARCHIVE — 실전 AI·영상·자동화 큐레이션</title>
+  <style>
+    :root {
+      --navy: #0B132B;
+      --navy-soft: #1C2541;
+      --gold: #F4B942;
+      --gold-dark: #D99B1E;
+      --paper: #F7F5EF;
+      --white: #FFFFFF;
+      --ink: #111827;
+      --muted: #4B5563;
+      --border: #0B132B;
+      --shadow: 5px 5px 0px #0B132B;
+      --shadow-sm: 3px 3px 0px #0B132B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    .topbar {
+      background: var(--navy);
+      color: var(--white);
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-badge {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 12px;
+      padding: 4px 8px;
+      letter-spacing: 0.08em;
+      border: 2px solid var(--white);
+    }
+    .brand-title {
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+    }
+    .top-links {
+      display: flex;
+      gap: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #CBD5E1;
+    }
+    .top-links a:hover { color: var(--gold); }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--navy);
+      color: var(--white);
+      border: 3px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 36px 32px;
+      margin-bottom: 28px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 10px;
+      margin-bottom: 14px;
+      letter-spacing: 0.06em;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      color: #D1D5DB;
+      font-size: 15px;
+      max-width: 680px;
+    }
+
+    /* KPI Bar */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .kpi-card {
+      background: var(--white);
+      border: 2.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 18px 16px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--border);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .tab-btn:hover {
+      background: var(--gold);
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: var(--gold);
+      box-shadow: 2px 2px 0px var(--gold);
+    }
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      max-width: 360px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 2.5px solid var(--border);
+      background: var(--white);
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+    }
+    .search-box input:focus {
+      box-shadow: var(--shadow-sm);
+      border-color: var(--navy);
+    }
+
+    /* Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .archive-card {
+      background: var(--white);
+      border: 2.5px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease;
+    }
+    .archive-card:hover {
+      background: var(--navy);
+      color: var(--white);
+      transform: translate(-2px, -2px);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-num {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--gold-dark);
+      letter-spacing: 0.08em;
+    }
+    .archive-card:hover .card-num { color: var(--gold); }
+    .card-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      background: var(--gold);
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+    }
+    .card-title {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-top: 8px;
+      margin-bottom: 8px;
+    }
+    .card-desc {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .archive-card:hover .card-desc { color: #CBD5E1; }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1.5px dashed #CBD5E1;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .archive-card:hover .card-footer {
+      border-top-color: #334155;
+      color: var(--gold);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--white);
+      border: 2.5px solid var(--border);
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Detail View */
+    .detail-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .back-bar {
+      position: sticky;
+      top: 59px;
+      z-index: 40;
+      background: var(--gold);
+      border: 2.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 10px 16px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .back-btn {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .back-btn:hover { background: var(--navy-soft); }
+    .back-meta {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .detail-header {
+      background: var(--white);
+      border: 2.5px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 28px 26px;
+      margin-bottom: 24px;
+    }
+    .detail-header h1 {
+      font-size: clamp(22px, 3.5vw, 32px);
+      font-weight: 900;
+      line-height: 1.25;
+      margin: 12px 0 10px;
+    }
+    .detail-header p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .section-block {
+      background: var(--white);
+      border: 2.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--paper);
+    }
+    .section-num {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 14px;
+      padding: 3px 9px;
+      border: 2px solid var(--border);
+    }
+    .section-head h2 {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-item {
+      background: var(--paper);
+      border-left: 4px solid var(--gold-dark);
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--paper);
+      border: 2px solid var(--border);
+      transition: all 0.12s ease;
+    }
+    .link-card:hover {
+      background: var(--navy);
+      color: var(--white);
+      transform: translateX(3px);
+    }
+    .link-name {
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .link-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .link-card:hover .link-note { color: #CBD5E1; }
+    .link-arrow {
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+      color: var(--navy);
+      background: var(--gold);
+      padding: 4px 9px;
+      border: 1.5px solid var(--border);
+    }
+
+    details.tip-box {
+      margin-top: 16px;
+      background: #FFFBEB;
+      border: 2px solid var(--border);
+      padding: 12px 16px;
+    }
+    details.tip-box summary {
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--navy);
+    }
+    details.tip-box p {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .prompt-box {
+      position: relative;
+      background: var(--navy);
+      color: #F8FAFC;
+      border: 2px solid var(--border);
+      padding: 18px 16px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--gold);
+      color: var(--navy);
+      border: 1.5px solid var(--white);
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #FDE047; }
+
+    /* Footer */
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 2.5px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .footer-links a:hover { text-decoration: underline; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 800px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .card-grid { grid-template-columns: 1fr; }
+      .hero { padding: 24px 20px; }
+      .top-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <span class="brand-badge">ARCHIVE</span>
+        <span class="brand-title">JAYDEN'S ARCHIVE</span>
+      </div>
+      <nav class="top-links">
+        <a href="https://blog.naver.com/creator_jayden" target="_blank" rel="noopener noreferrer">제이든의 상상공작소</a>
+        <a href="https://autumnjayden.tistory.com" target="_blank" rel="noopener noreferrer">제이든의 메모장</a>
+        <a href="https://commandm.kr" target="_blank" rel="noopener noreferrer">커맨드엠</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HUB VIEW -->
+    <section id="hubView">
+      <div class="hero">
+        <span class="hero-tag">2017–2026 KAKAO CURATION</span>
+        <h1>실전 AI·영상·자동화 아카이브</h1>
+        <p>카톡 나와의 채팅에 9년간 쌓아둔 3,177개 링크 중 현업 제작·자동화·SEO에 바로 써먹는 핵심 38개 도구와 가이드를 6개 플레이북으로 정리했습니다.</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">누적 수집 링크</div>
+          <div class="kpi-value">3,177</div>
+          <div class="kpi-sub">2017.08 ~ 2026.12</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">고유 URL</div>
+          <div class="kpi-value">2,952</div>
+          <div class="kpi-sub">도메인 1,381개</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">엄선 플레이북</div>
+          <div class="kpi-value">6종</div>
+          <div class="kpi-sub">핵심 링크 38개 검증</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">최근 업데이트</div>
+          <div class="kpi-value">2026.12</div>
+          <div class="kpi-sub">지속 개정·추가</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="tabs" id="categoryTabs"></div>
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="도구, 키워드, 카테고리 검색..." />
+        </div>
+      </div>
+
+      <div class="card-grid" id="cardGrid"></div>
+    </section>
+
+    <!-- DETAIL VIEW -->
+    <section id="detailView" class="detail-wrap hidden"></section>
+
+    <footer>
+      <div>© 2026 JAYDEN'S ARCHIVE · Built on Cloudflare Pages</div>
+      <div class="footer-links">
+        <a href="https://blog.naver.com/creator_jayden" target="_blank" rel="noopener noreferrer">네이버 블로그</a>
+        <a href="https://autumnjayden.tistory.com" target="_blank" rel="noopener noreferrer">티스토리</a>
+        <a href="https://commandm.kr" target="_blank" rel="noopener noreferrer">commandm.kr</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const GUIDES = [
+      {
+        id: "ai-video-tools",
+        num: "01",
+        category: "가이드",
+        title: "AI 영상 편집·숏폼 자동화 툴킷 8선",
+        summary: "컷편집, 자막 번역, 오픈소스 편집기부터 로컬 AI 숏폼 공장까지 영상 제작 시간을 줄여주는 실전 도구 모음.",
+        steps: [
+          "1️⃣ 컷편집·자막이 급할 땐 셀렉츠(Selects)나 CutPilot으로 1차 무음 구간과 자막을 자동 정리합니다.",
+          "2️⃣ 다국어 자막·더빙이나 생성형 영상 소스가 필요하면 TRANSORA, Dream Render, VidoGrid를 조합합니다.",
+          "3️⃣ 대량 숏폼 생산이나 무료 로컬 환경이 필요하면 MoneyPrinterTurbo 또는 OpenCut으로 전환합니다."
+        ],
+        tip: "유료 구독을 한 번에 늘리기보다, 현재 병목이 '컷편집'인지 '자막/번역'인지 먼저 정하고 1~2개 도구만 일주일 테스트해 보세요.",
+        prompt: "내 영상 제작 흐름은 [촬영 소스 정리 → 컷편집 → 자막 → 숏폼 3종 재가공]이야.\n아래 8개 도구 중 내 작업 시간을 가장 많이 줄여줄 2개 조합과 적용 순서를 5줄로 짜줘.\n(셀렉츠, TRANSORA, Dream Render, VidoGrid, Gearwa, MoneyPrinterTurbo, OpenCut, CutPilot)",
+        links: [
+          { name: "셀렉츠 AI 영상 편집기", note: "AI 기반 빠른 컷편집·영상 워크플로우", url: "https://tryselects.com/ko/" },
+          { name: "TRANSORA AI 자막&번역", note: "영상 자막 생성 및 다국어 번역 자동화", url: "http://www.transora.ai/" },
+          { name: "Dream Render AI Video Maker", note: "AI 영상 생성·렌더링 스튜디오", url: "https://dreamrender.com/" },
+          { name: "VidoGrid AI Studio", note: "영상·이미지·음성을 한 번에 다루는 올인원 스튜디오", url: "https://vidogrid.ai/" },
+          { name: "Gearwa Local AI", note: "로컬 환경에서 돌리는 AI 크리에이티브 툴", url: "https://ai.gearwa.com/" },
+          { name: "MoneyPrinterTurbo 숏폼 공장", note: "주제 입력만으로 숏폼 영상을 자동 생성하는 오픈소스", url: "https://app.notion.com/p/MoneyPrinterTurbo-100-41c7d0f198f68152ab34e1d7e22ac073" },
+          { name: "OpenCut 오픈소스 캡컷", note: "무료 오픈소스 기반 영상 편집기 가이드", url: "https://wandering-mile-86e.notion.site/OpenCut-3e298dec8eed81948c8dccd635a80ac7" },
+          { name: "CutPilot 프리미어 자동 컷·자막", note: "프리미어 프로 자동 컷편집·자막 보조 도구", url: "https://seungwoo-irl.vercel.app/cutpilot.html" }
+        ]
+      },
+      {
+        id: "claude-video-stack",
+        num: "02",
+        category: "스킬",
+        title: "클로드 코드·현업 PD 영상 편집 자동화 스택",
+        summary: "클로드 프롬프트 703개부터 프리미어·캡컷·릴스 자동화 세팅까지 현업 편집자가 바로 적용하는 AI 스킬 모음.",
+        steps: [
+          "1️⃣ 클로드 코드 편집 세팅 5종과 스킬 리애니메이트 가이드로 기본 자동화 환경을 먼저 잡습니다.",
+          "2️⃣ 유튜브 PD 자동화 가이드와 프리미어 자동편집 프롬프트로 내 편집 스타일에 맞는 지침서를 만듭니다.",
+          "3️⃣ 숏츠·릴스 반복 작업은 클로드코드 캡컷 자동화 파이프라인으로 넘겨 템플릿화합니다."
+        ],
+        tip: "클로드에게 편집 지시를 내릴 때는 '템포(초 단위 컷 전환)', '자막 강조 규칙', '제외할 말버릇' 3가지를 미리 고정해 두면 결과물 편차가 크게 줄어듭니다.",
+        prompt: "너는 현업 유튜브·릴스 PD야. 내가 주는 대본/타임코드를 보고\n1) 훅(첫 3초) 수정안 2개\n2) 지루한 구간 컷 기준\n3) 자막 강조 포인트와 효과음 타이밍\n을 표로 정리해 줘.",
+        links: [
+          { name: "클로드 영상 프롬프트 703개", note: "Claude Opus 기반 영상 기획·편집 프롬프트 라이브러리", url: "https://sdk-kim-builds.com/guides/claude-opus-video-prompts-703/" },
+          { name: "클로드 코드 편집 세팅 5종", note: "영상 편집 워크플로우용 Claude Code 필수 세팅", url: "https://artgourmet.cloud/guides/edit-stack" },
+          { name: "클로드 코드 스킬 리애니메이트", note: "모션·영상용 Claude Code 스킬 활용 가이드", url: "https://app.notion.com/p/34-4291491be87981faa8a2e2dce01e671f" },
+          { name: "유튜브 PD 편집 AI 자동화 가이드", note: "현업 PD 기준 유튜브 편집 자동화 실전 문서", url: "https://stealth-objective-edd.notion.site/PD-AI-429f1129a85581febab7ff558ac876a5" },
+          { name: "클로드로 릴스 편집 초보 가이드", note: "입문자도 따라 하는 클로드 기반 릴스 제작 흐름", url: "https://surf-push-7ae.notion.site/3fc55393f0f3811c86f9f315a7c078be" },
+          { name: "현업 PD 프리미어 자동편집 프롬프트", note: "프리미어 프로 편집 자동화 프롬프트 실전 사례", url: "https://m.blog.naver.com/PostView.naver?blogId=bokjjeong&logNo=224477960368" },
+          { name: "클로드코드 캡컷 숏츠·릴스 자동화", note: "캡컷 프로젝트와 클로드코드를 연결한 숏폼 자동화", url: "https://m.blog.naver.com/eezylemon/224487006050" }
+        ]
+      },
+      {
+        id: "ai-agent-mcp-setup",
+        num: "03",
+        category: "가이드",
+        title: "AI 에이전트·MCP·원격 환경 세팅 가이드",
+        summary: "제미나이 에이전트 활용 사례, Cloudflare Code Mode MCP, 네이버 검색 연동, 맥미니-윈도우 GPU 연결까지.",
+        steps: [
+          "1️⃣ 제미나이 에이전트 가이드와 활용 사례 30가지에서 내 업무에 맞는 자동화 시나리오를 고릅니다.",
+          "2️⃣ Cloudflare Code Mode MCP와 네이버 검색 연동으로 AI가 외부 데이터·코드를 직접 다루게 연결합니다.",
+          "3️⃣ 로컬 GPU나 모바일 원격 제어가 필요하면 Tailscale과 PhoneBox 세팅으로 장비를 하나로 묶습니다."
+        ],
+        tip: "MCP 서버는 한 번에 여러 개를 붙이면 컨텍스트가 무거워집니다. 매일 쓰는 검색·배포용 2~3개만 먼저 활성화하세요.",
+        prompt: "내 작업 환경은 [맥 + 윈도우 GPU + Cloudflare Pages]야.\nMCP와 원격 연결을 활용해 '아이디어 메모 → 문서 정리 → 웹 자동 배포'까지 이어지는 최소 구성안을 단계별로 알려줘.",
+        links: [
+          { name: "제미나이 4 네온 에이전트 가이드", note: "에이전트 설계 및 실전 활용 핵심 정리", url: "https://app.notion.com/p/4-42ac601852d180b28fa3ca95cb3cd080" },
+          { name: "제미나이 아르곤 활용 사례 30가지", note: "업무·콘텐츠·자동화 실전 케이스 모음", url: "https://app.notion.com/p/30-3f9eab76496380adbc78d2a1995a93c0" },
+          { name: "클라우드플레어 코드 모드 MCP", note: "Cloudflare 기반 MCP 연동 및 코드 실행 가이드", url: "https://sdk-kim-builds.com/guides/cloudflare-code-mode-mcp/" },
+          { name: "챗GPT·Claude 네이버 검색 연동", note: "국내 최신 정보 검색을 AI에 붙이는 설정법", url: "https://oaiwan.kr/g/naver-search" },
+          { name: "피클 데스크 정리본", note: "작업 환경·워크플로우 자동화 레퍼런스", url: "https://wandering-mile-86e.notion.site/42a98dec8eed8101aa6bf7c0bd3db965" },
+          { name: "PhoneBox 설치 가이드", note: "PC-모바일 AI 연동 환경 구축 안내", url: "https://cake-catboat-772.notion.site/PC-PhoneBox-AI-429bca7f920681068739cedccaaa5e9e" },
+          { name: "테일스케일 맥미니-윈도우 GPU PDF", note: "맥미니와 윈도우 GPU 머신을 Tailscale로 묶는 가이드", url: "https://drive.google.com/file/d/1Sg_EWeFlnmo2hjX_IZK0GmFptKyQ_ZwW/view" }
+        ]
+      },
+      {
+        id: "premiere-ae-sourcepack",
+        num: "04",
+        category: "소스팩",
+        title: "프리미어·에펙 필수 플러그인 & 무료 소스팩",
+        summary: "예능 자막 트랜지션, 모션 플러그인, 무료 한글 폰트, 50GB 대용량 전송까지 편집실 필수 상비약 모음.",
+        steps: [
+          "1️⃣ 0202Transition과 Motionsfly·오쓸모션을 설치해 반복 자막·모션 작업 시간을 절반으로 줄입니다.",
+          "2️⃣ 페어타입파운더리 무료 한글 폰트로 썸네일·자막 톤앤매너를 통일합니다.",
+          "3️⃣ 클라이언트 납품이나 대용량 원본 전달은 스위스트랜스퍼(최대 50GB)로 깔끔하게 공유합니다."
+        ],
+        tip: "새 플러그인을 설치하기 전에 현재 프리미어/에펙 프로젝트 템플릿을 백업해 두면 버전 업데이트 시 오류를 예방할 수 있습니다.",
+        prompt: "프리미어 프로와 애프터 이펙트에서 [예능형 정보 유튜브] 채널용 기본 템플릿을 만들려 해.\n트랜지션, 자막 폰트 계층(제목/본문/강조), 납품 체크리스트를 1페이지 규격서로 정리해 줘.",
+        links: [
+          { name: "프리미어 2027 Lumetri 복구", note: "색보정 패널 오류·초기화 대응 트러블슈팅", url: "https://m.blog.naver.com/PostView.naver?blogId=bokjjeong&logNo=224501097942" },
+          { name: "0202Transition 예능자막효과", note: "무료 예능 자막·전환 효과 플러그인", url: "https://m.blog.naver.com/PostView.naver?blogId=bokjjeong&logNo=224453386574" },
+          { name: "오쓸모션 30일 무료체험", note: "국내 제작자용 모션 그래픽 프리셋 체험", url: "https://1053studio.co.kr/trial.html" },
+          { name: "Motionsfly AE/PR 플러그인", note: "애프터이펙트·프리미어용 모션 툴킷", url: "https://motionsfly-plugin.netlify.app/" },
+          { name: "페어타입파운더리 무료 한글 폰트", note: "영상 자막·타이틀에 잘 어울리는 한글 서체", url: "https://peartype.kr/" },
+          { name: "스위스트랜스퍼 50GB 가이드", note: "회원가입 없이 대용량 영상 원본 전송하는 법", url: "https://app.notion.com/p/29-50GB-2-4131491be87981f1bcf1c617743aae9d" }
+        ]
+      },
+      {
+        id: "content-seo-prompts",
+        num: "05",
+        category: "프롬프트",
+        title: "콘텐츠 기획·SEO·캐릭터·보이스 실전 가이드",
+        summary: "미스터비스트식 첫 5초 기획부터 블로그→숏폼 전환, 구글 SEO 유입, AI 캐릭터 시트와 보이스 스튜디오까지.",
+        steps: [
+          "1️⃣ 미스터비스트 기획 체크리스트로 제목·썸네일·첫 5초 훅을 촬영 전에 먼저 확정합니다.",
+          "2️⃣ 발행한 블로그 글을 AI 숏폼 3가지 패턴으로 재가공하고 OpenSEO 원칙으로 검색 유입을 붙입니다.",
+          "3️⃣ 고정 캐릭터나 내레이션이 필요할 땐 AI 캐릭터 시트 제작법과 보이스스튜디오로 일관성을 맞춥니다."
+        ],
+        tip: "글 1편을 쓸 때부터 '숏폼 대본 3줄 요약'과 '검색용 질문형 소제목'을 같이 적어 두면 블로그와 영상 채널을 동시에 키우기 쉽습니다.",
+        prompt: "주제: [여기에 주제 입력]\n1) 미스터비스트 스타일 클릭률 높은 제목 3개와 첫 5초 훅\n2) 구글 SEO용 블로그 목차(H2 4개)\n3) 이 글을 45초 AI 숏폼으로 바꿀 내레이션 대본\n을 한 번에 작성해 줘.",
+        links: [
+          { name: "미스터비스트 기획 스킬", note: "제목과 첫 5초 이탈을 잡는 기획 체크리스트", url: "https://moodmode.ai/column/mrbeast-title-first-five-check" },
+          { name: "블로그 글 → AI 숏폼 3가지", note: "텍스트 콘텐츠를 숏폼 영상으로 전환하는 3가지 워크플로우", url: "https://www.naeo.kr/blog/guide/blog-to-ai-shorts" },
+          { name: "OpenSEO 구글 방문자 늘리기", note: "구글 검색 유입을 높이는 실전 SEO 전략", url: "https://engmax.dev/g/openseo-google-traffic" },
+          { name: "AI 캐릭터 시트 제작법", note: "일관된 얼굴·의상을 유지하는 AI 캐릭터 시트 가이드", url: "https://m.blog.naver.com/PostView.naver?blogId=cutovenai&logNo=224467688709" },
+          { name: "보이스스튜디오 설치·사용법", note: "자연스러운 AI 음성 생성·내레이션 세팅 가이드", url: "https://app.notion.com/p/429f7cee9cff80e49758ca34552e6793" }
+        ]
+      },
+      {
+        id: "github-opensource-list",
+        num: "06",
+        category: "리스트",
+        title: "깃허브 급상승·오픈소스·AI 학습 로드맵 5선",
+        summary: "매주 놓치기 아까운 깃허브 무료 프로젝트, 오픈 디자인 리소스, AI 자동화·마케팅, 클로드 학습 순서 모음.",
+        steps: [
+          "1️⃣ 깃허브 무료 급상승 TOP 9과 오픈 디자인에서 이번 주 실무에 바로 붙일 오픈소스를 체크합니다.",
+          "2️⃣ AGI수달에서 AI 자동화·마케팅 트렌드 사례를 스캔해 내 프로젝트에 적용할 아이디어를 뽑습니다.",
+          "3️⃣ 체계적인 학습이 필요할 땐 클로드 공부 순서(CUE)와 Opkle 원데이 클래스로 기초를 다집니다."
+        ],
+        tip: "레퍼런스 링크는 저장만 하면 잊혀집니다. 마음에 드는 링크를 찾으면 '오늘 15분 안에 써볼 1개'만 골라 바로 실행해 보세요.",
+        prompt: "나는 AI 자동화·영상·블로그를 함께 운영하는 1인 크리에이터야.\n이번 주에 오픈소스 1개를 골라 내 업무에 붙이려 해. '설치 난이도 / 예상 시간 절감 / 수익화 연결성' 3가지 기준으로 평가표를 만들어 줘.",
+        links: [
+          { name: "깃허브 무료 급상승 TOP 9", note: "주목할 만한 무료 오픈소스 프로젝트 큐레이션", url: "https://rebornlabs.kr/ghtop9" },
+          { name: "오픈 디자인 가이드 057", note: "실무에 바로 쓰는 오픈 디자인 리소스 정리", url: "https://www.trendcore.co.kr/guide/057" },
+          { name: "AGI수달 AI 자동화·마케팅", note: "AI 자동화 및 마케팅 실전 사례 아카이브", url: "https://agisudal.vercel.app/" },
+          { name: "클로드 공부 순서 CUE", note: "입문부터 실무까지 클로드 학습 커리큘럼", url: "https://upax.liveklass.com/classes/324595" },
+          { name: "Opkle 원데이 디자인·영상 클래스", note: "짧고 밀도 있게 배우는 디자인·영상 실습", url: "https://opkle.app/abstract/study" }
+        ]
+      }
+    ];
+
+    const CATEGORIES = ["전체", "가이드", "스킬", "소스팩", "프롬프트", "리스트"];
+    let activeCategory = "전체";
+    let searchQuery = "";
+
+    const hubView = document.getElementById("hubView");
+    const detailView = document.getElementById("detailView");
+    const tabsEl = document.getElementById("categoryTabs");
+    const gridEl = document.getElementById("cardGrid");
+    const searchInput = document.getElementById("searchInput");
+
+    function renderTabs() {
+      tabsEl.innerHTML = CATEGORIES.map(cat => `
+        <button class="tab-btn ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>
+      `).join("");
+      tabsEl.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderTabs();
+          renderCards();
+        });
+      });
+    }
+
+    function renderCards() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = GUIDES.filter(g => {
+        const matchCat = activeCategory === "전체" || g.category === activeCategory;
+        if (!matchCat) return false;
+        if (!q) return true;
+        const inGuide = (g.title + " " + g.summary + " " + g.category).toLowerCase().includes(q);
+        const inLinks = g.links.some(l => (l.name + " " + l.note).toLowerCase().includes(q));
+        return inGuide || inLinks;
+      });
+
+      if (!filtered.length) {
+        gridEl.innerHTML = `<div class="empty-state">검색 조건에 맞는 플레이북이 없습니다. 다른 키워드로 찾아보세요.</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map(g => `
+        <article class="archive-card" data-id="${g.id}" tabindex="0" role="button">
+          <div>
+            <div class="card-top">
+              <span class="card-num">PLAYBOOK ${g.num}</span>
+              <span class="card-badge">${g.category} · ${g.links.length}종</span>
+            </div>
+            <h2 class="card-title">${g.title}</h2>
+            <p class="card-desc">${g.summary}</p>
+          </div>
+          <div class="card-footer">
+            <span>링크 ${g.links.length}개 + 실전 프롬프트</span>
+            <span>자세히 보기 →</span>
+          </div>
+        </article>
+      `).join("");
+
+      gridEl.querySelectorAll(".archive-card").forEach(card => {
+        const open = () => openGuide(card.dataset.id);
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+      });
+    }
+
+    function openGuide(id) {
+      const g = GUIDES.find(item => item.id === id);
+      if (!g) return;
+
+      detailView.innerHTML = `
+        <div class="back-bar">
+          <button class="back-btn" id="backToHub">← 아카이브로 돌아가기</button>
+          <span class="back-meta">PLAYBOOK ${g.num} · ${g.category} (${g.links.length}종)</span>
+        </div>
+
+        <div class="detail-header">
+          <span class="card-badge">${g.category}</span>
+          <h1>${g.title}</h1>
+          <p>${g.summary}</p>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head">
+            <span class="section-num">01</span>
+            <h2>추천 적용 순서</h2>
+          </div>
+          <div class="step-list">
+            ${g.steps.map(s => `<div class="step-item">${s}</div>`).join("")}
+          </div>
+          <details class="tip-box">
+            <summary>💡 제이든의 실전 팁 펼쳐보기</summary>
+            <p>${g.tip}</p>
+          </details>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head">
+            <span class="section-num">02</span>
+            <h2>엄선 링크 모음 (${g.links.length}개)</h2>
+          </div>
+          <div class="link-list">
+            ${g.links.map(l => `
+              <a class="link-card" href="${l.url}" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <div class="link-name">${l.name}</div>
+                  <div class="link-note">${l.note}</div>
+                </div>
+                <span class="link-arrow">열기 ↗</span>
+              </a>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head">
+            <span class="section-num">03</span>
+            <h2>바로 써먹는 복사 프롬프트</h2>
+          </div>
+          <div class="prompt-box" id="promptText"><button class="copy-btn" id="copyPromptBtn">복사</button>${g.prompt}</div>
+        </div>
+      `;
+
+      hubView.classList.add("hidden");
+      detailView.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      history.replaceState(null, "", "#" + g.id);
+
+      document.getElementById("backToHub").addEventListener("click", showHub);
+      document.getElementById("copyPromptBtn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        try {
+          await navigator.clipboard.writeText(g.prompt);
+          btn.textContent = "복사됨!";
+          setTimeout(() => { btn.textContent = "복사"; }, 1800);
+        } catch {
+          btn.textContent = "수동 복사 필요";
+        }
+      });
+    }
+
+    function showHub() {
+      detailView.classList.add("hidden");
+      hubView.classList.remove("hidden");
+      history.replaceState(null, "", "#archive");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("brandHome").addEventListener("click", showHub);
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    renderTabs();
+    renderCards();
+
+    const initialHash = location.hash.replace("#", "");
+    if (GUIDES.some(g => g.id === initialHash)) {
+      openGuide(initialHash);
+    }
+  </script>
+</body>
+</html>
